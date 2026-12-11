@@ -392,6 +392,16 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
   .mp-see-all-btn { width: 100%; padding: 0.45rem; border: 0.5px solid var(--rose); border-radius: 2rem;
                     background: none; color: var(--rose-dark); font-size: 0.72rem; cursor: pointer; }
 
+
+  /* ══ BANNER NATAL ══ */
+  .natal-banner { display:flex; align-items:center; justify-content:space-between; gap:.8rem; flex-wrap:wrap;
+    background:linear-gradient(135deg,#fbeaec,#f0e6d3); border:1px solid var(--rose); border-radius:1rem;
+    padding:.9rem 1.2rem; margin:0 0 1.2rem; text-decoration:none; transition:all .2s; }
+  .natal-banner:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(201,128,138,.2); }
+  .natal-banner-txt { font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--dark); line-height:1.2; }
+  .natal-banner-txt small { display:block; font-family:'Jost',sans-serif; font-size:.75rem; color:var(--taupe); margin-top:.15rem; }
+  .natal-banner-btn { background:var(--rose); color:#fff; font-size:.75rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; padding:.5rem 1.1rem; border-radius:2rem; white-space:nowrap; }
+  .tab-btn.tab-natal { border-color:var(--rose); color:var(--rose-dark); text-decoration:none; display:inline-block; }
 </style>
 </head>
 <body>
@@ -442,6 +452,11 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
     <span>💬 Ficou com dúvida em algum item?</span>
     <a href="https://wa.me/5565992094491?text=Ol%C3%A1%2C+Lais%21+Estou+vendo+o+card%C3%A1pio+e+tenho+uma+d%C3%BAvida.+Pode+me+ajudar%3F" target="_blank" class="doubt-btn">Falar com a Lais agora</a>
   </div>
+
+  <a href="natal.html" class="natal-banner">
+    <span class="natal-banner-txt">🎄 Cardápio de Natal 2026<small>Sobremesas, cheesecake e mimos para presentear. Encomendas abertas!</small></span>
+    <span class="natal-banner-btn">Ver cardápio de Natal</span>
+  </a>
 
   <!-- MAIS PEDIDOS -->
   <div class="mp-section">
@@ -539,6 +554,7 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
 
   <!-- ABAS -->
   <div class="tab-bar">
+    <a href="natal.html" class="tab-btn tab-natal">🎄 Cardápio de Natal</a>
     <button class="tab-btn active" onclick="showTab('dec',this)">🎂 Bolos Decorados</button>
     <button class="tab-btn" onclick="showTab('simples',this)">🍰 Bolos Simples</button>
     <button class="tab-btn" onclick="showTab('vulcao',this)">🌋 Bolo Vulcão</button>
