@@ -338,7 +338,7 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
 
   <div class="info-grid">
     <div class="info-box"><strong>📍 Retirada ou entrega</strong>Retiradas em nosso endereço: <b>Rua das Brisas, 45</b>. Também é possível receber por entrega via <b>Uber ou 99</b>.</div>
-    <div class="info-box"><strong>💳 Pagamento</strong>O pedido só é reservado com o pagamento de <b>50% do valor total</b>. Aceitamos <b>PIX</b> e <b>cartão de crédito</b>. No débito, enviamos um link de pagamento.</div>
+    <div class="info-box"><strong>💳 Pagamento</strong>O pedido só é confirmado com o pagamento de <b>50% do valor total</b>. Aceitamos <b>PIX</b> e <b>cartão de crédito</b>. No crédito, enviamos um link de pagamento.</div>
   </div>
 
   <div class="doubt-bar">
@@ -433,7 +433,7 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
       <div class="nt-body">
         <h3 class="nt-name">Cheesecake com geleia de frutas vermelhas</h3>
         <p class="nt-desc">Uma combinação irresistível de massa leve e delicada, recheio cremoso e aveludado, finalizada com uma generosa cobertura artesanal de frutas vermelhas. Uma sobremesa equilibrada, com o toque levemente azedinho das frutas e a cremosidade perfeita a cada fatia!</p>
-        <ul class="nt-info"><li>Peso aproximado de 1,3 kg</li><li>Serve em média 10 a 12 pessoas</li><li>Entregue na caixa box de acrílico</li></ul>
+        <ul class="nt-info"><li>Peso aproximado de 1,3 kg</li><li>Serve em média 10 a 12 pessoas</li></ul>
         
         <div class="nt-buy">
           <div class="nt-price"><span class="nt-price-v">R$ 219</span></div>
@@ -499,7 +499,7 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
       <button class="btn-wa" onclick="sendWA()"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Enviar pedido pelo WhatsApp</button>
       <button class="btn-clear" onclick="clearCart()">🗑 Limpar carrinho</button>
     </div>
-    <p class="pay-note">A reserva é confirmada com o pagamento de 50% do valor total (PIX ou cartão de crédito).</p>
+    <p class="pay-note">O pedido é confirmado com o pagamento de 50% do valor total (PIX ou cartão de crédito, com link de pagamento).</p>
     <div class="cart-wa-doubt"><span>Dúvida sobre algum item?</span><a href="https://wa.me/5565992094491?text=Ol%C3%A1%2C+Lais%21+Estou+vendo+o+card%C3%A1pio+de+Natal+e+tenho+uma+d%C3%BAvida.+Pode+me+ajudar%3F" target="_blank">💬 Falar com a Lais</a></div>
   </div>
 </div>
@@ -576,7 +576,7 @@ function updateCart(){
   }).join('')+'</div>';
   var t=total();
   document.getElementById('cart-summary').innerHTML='<div class="cart-summary"><div class="cs-total"><span class="cs-total-label">Total do pedido</span><span class="cs-total-value">'+fmt(t)+'</span></div>'+
-    '<div class="cs-sinal"><span>Sinal para reservar (50%)</span><b>'+fmt(t/2)+'</b></div>'+
+    '<div class="cs-sinal"><span>Sinal para confirmar (50%)</span><b>'+fmt(t/2)+'</b></div>'+
     '<div class="cs-note">Valor final confirmado pela Lais no WhatsApp</div></div>';
 }
 
@@ -589,7 +589,7 @@ function buildMessage(){
   cart.forEach(function(it,i){
     msg+=(i+1)+'. '+it.nome+(it.opt?' ('+it.opt+')':'')+nl+'   '+it.qty+' x '+fmt(it.price)+' = '+fmt(it.price*it.qty)+nl;
   });
-  msg+=nl+'*Total: '+fmt(total())+'*'+nl+'Sinal de 50% para reservar: '+fmt(total()/2)+nl+nl+tipo+nl;
+  msg+=nl+'*Total: '+fmt(total())+'*'+nl+'Sinal de 50% para confirmar o pedido: '+fmt(total()/2)+nl+nl+tipo+nl;
   if(data) msg+='Data desejada: '+data+nl;
   if(obs) msg+='Observações: '+obs+nl;
   msg+=nl+'Aguardo seu retorno para confirmar e combinar o pagamento!';
