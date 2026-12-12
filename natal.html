@@ -274,6 +274,7 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
 .nt-card{background:#fff;border:.5px solid var(--blush);border-radius:1.1rem;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
 .nt-card:hover{box-shadow:0 10px 30px rgba(201,128,138,.14);transform:translateY(-2px)}
 .nt-photo{position:relative;width:100%;padding-top:80%;background:var(--cream);overflow:hidden}
+.nt-photo .mp-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--rose-dark);color:#fff;font-size:.66rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .75rem;border-radius:2rem;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .nt-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
 .nt-photo .mp-badge{top:10px;left:10px}
 .nt-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1}
@@ -350,7 +351,7 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
 
   <div class="tab-content active" id="tab-sob">
     <h2 class="tab-title">Sobremesas no box de acrílico</h2>
-    <p class="tab-sub">Cada box pesa cerca de 1,3 kg e serve de 10 a 12 pessoas.</p>
+    <p class="tab-sub">Cada box serve em média de 10 a 12 pessoas.</p>
     <div class="nt-grid">
     <article class="nt-card" id="p-morango-brownie" data-id="morango-brownie" data-nome="Delícia de morango com brownie" data-preco="199">
       <div class="nt-photo"><span class="mp-badge mp-badge-hot">Queridinha</span><img src="morango-brownie.webp" alt="Delícia de morango com brownie" loading="lazy" width="600" height="600"></div>
@@ -386,6 +387,20 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
         <h3 class="nt-name">Crocante de nozes</h3>
         <p class="nt-desc">Camadas cremosas de doce de leite artesanal e brigadeiro de chocolate 50% cacau, bolo de chocolate, finalizada com um delicioso praliné de nozes crocante. Uma sobremesa sofisticada, com equilíbrio perfeito entre doçura, chocolate e crocância!</p>
         <ul class="nt-info"><li>Peso aproximado de 1,3 kg</li><li>Serve em média 10 a 12 pessoas</li><li>Entregue na caixa box de acrílico</li></ul>
+        
+        <div class="nt-buy">
+          <div class="nt-price"><span class="nt-price-v">R$ 199</span></div>
+          <div class="nt-qty"><button type="button" class="qty-btn" onclick="chg(this,-1)" aria-label="Diminuir">−</button><span class="qty-num">1</span><button type="button" class="qty-btn" onclick="chg(this,1)" aria-label="Aumentar">+</button></div>
+        </div>
+        <button type="button" class="add-btn nt-add" onclick="addItem(this)">Adicionar ao carrinho</button>
+      </div>
+    </article>
+    <article class="nt-card" id="p-banoffee" data-id="banoffee" data-nome="Banoffee artesanal" data-preco="199">
+      <div class="nt-photo"><span class="mp-badge mp-badge-hot">Novidade</span><img src="banoffee.webp" alt="Banoffee artesanal" loading="lazy" width="600" height="600"></div>
+      <div class="nt-body">
+        <h3 class="nt-name">Banoffee artesanal</h3>
+        <p class="nt-desc">Uma combinação irresistível de doce de leite artesanal, doce de banana cremoso, farofa crocante feita artesanalmente e uma generosa cobertura de chantininho. Uma sobremesa que une cremosidade, crocância e o sabor inconfundível da banana com doce de leite!</p>
+        <ul class="nt-info"><li>Serve em média 10 a 12 pessoas</li><li>Entregue na caixa box de acrílico</li></ul>
         
         <div class="nt-buy">
           <div class="nt-price"><span class="nt-price-v">R$ 199</span></div>
@@ -476,6 +491,20 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
         <button type="button" class="add-btn nt-add" onclick="addItem(this)">Adicionar ao carrinho</button>
       </div>
     </article>
+    <article class="nt-card" id="p-brownie-arvore" data-id="brownie-arvore" data-nome="Brownie de Natal em árvore" data-preco="15.9">
+      <div class="nt-photo"><img src="brownie-arvore.webp" alt="Brownie de Natal em árvore" loading="lazy" width="600" height="600"></div>
+      <div class="nt-body">
+        <h3 class="nt-name">Brownie de Natal em árvore</h3>
+        <p class="nt-desc">Um mimo cheio de encanto e sabor! Nosso brownie ganhou uma versão especial de Natal: em formato de árvore, decorado com chocolate e confeitado delicadamente, tornando-se uma lembrancinha deliciosa e cheia de carinho para presentear e adoçar essa época tão especial.</p>
+        <ul class="nt-info"><li>Individual, com laço e tag &quot;Feliz Natal&quot;</li></ul>
+        
+        <div class="nt-buy">
+          <div class="nt-price"><span class="nt-price-v">R$ 15,90</span></div>
+          <div class="nt-qty"><button type="button" class="qty-btn" onclick="chg(this,-1)" aria-label="Diminuir">−</button><span class="qty-num">1</span><button type="button" class="qty-btn" onclick="chg(this,1)" aria-label="Aumentar">+</button></div>
+        </div>
+        <button type="button" class="add-btn nt-add" onclick="addItem(this)">Adicionar ao carrinho</button>
+      </div>
+    </article>
     </div>
   </div>
 
@@ -510,7 +539,7 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
 
 <script>
 // Preços: ÚNICA fonte para carrinho e mensagem (os cards exibem o mesmo valor)
-var PRECOS = {"morango-brownie": {"nome": "Delícia de morango com brownie", "preco": 199}, "abacaxi-coco": {"nome": "Delícia de abacaxi com coco", "preco": 199}, "crocante-nozes": {"nome": "Crocante de nozes", "preco": 199}, "bombom": {"nome": "Bombom de morango ou uva", "opcoes": {"Morango": 199, "Uva": 199}}, "duo-bueno": {"nome": "Duo Bueno Belga", "preco": 239}, "cheesecake": {"nome": "Cheesecake com geleia de frutas vermelhas", "preco": 219}, "mini-tentacao": {"nome": "Mini tentação de Natal", "opcoes": {"Sem morangos": 19.9, "Com morangos": 21.9}}, "caixinha-brigadeiros": {"nome": "Caixinha de brigadeiros", "preco": 15.9}};
+var PRECOS = {"morango-brownie": {"nome": "Delícia de morango com brownie", "preco": 199}, "abacaxi-coco": {"nome": "Delícia de abacaxi com coco", "preco": 199}, "crocante-nozes": {"nome": "Crocante de nozes", "preco": 199}, "bombom": {"nome": "Bombom de morango ou uva", "opcoes": {"Morango": 199, "Uva": 199}}, "duo-bueno": {"nome": "Duo Bueno Belga", "preco": 239}, "cheesecake": {"nome": "Cheesecake com geleia de frutas vermelhas", "preco": 219}, "mini-tentacao": {"nome": "Mini tentação de Natal", "opcoes": {"Sem morangos": 19.9, "Com morangos": 21.9}}, "caixinha-brigadeiros": {"nome": "Caixinha de brigadeiros", "preco": 15.9}, "banoffee": {"nome": "Banoffee artesanal", "preco": 199}, "brownie-arvore": {"nome": "Brownie de Natal em árvore", "preco": 15.9}};
 var cart = [];
 var cartVisible = false;
 
