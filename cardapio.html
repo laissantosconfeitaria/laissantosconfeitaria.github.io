@@ -402,6 +402,7 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
   .natal-banner-txt small { display:block; font-family:'Jost',sans-serif; font-size:.75rem; color:var(--taupe); margin-top:.15rem; }
   .natal-banner-btn { background:var(--rose); color:#fff; font-size:.75rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; padding:.5rem 1.1rem; border-radius:2rem; white-space:nowrap; }
   .tab-btn.tab-natal { border-color:var(--rose); color:var(--rose-dark); text-decoration:none; display:inline-block; }
+[data-pausado]{display:none!important}
 </style>
 </head>
 <body>
@@ -545,7 +546,7 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
       <div class="mp-card mp-see-all">
         <span class="mp-see-all-icon">📋</span>
         <span class="mp-see-all-title">Ver cardápio completo</span>
-        <span class="mp-see-all-sub">Vulcão, sobremesas, salgados e mais</span>
+        <span class="mp-see-all-sub">Vulcão, doces, salgados e mais</span>
         <button class="mp-see-all-btn" onclick="goToTab('dec')">Ver tudo →</button>
       </div>
 
@@ -559,7 +560,7 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
     <button class="tab-btn" onclick="showTab('simples',this)">🍰 Bolos Simples</button>
     <button class="tab-btn" onclick="showTab('vulcao',this)">🌋 Bolo Vulcão</button>
     <button class="tab-btn" onclick="showTab('doces',this)">🍬 Doces & Trufas</button>
-    <button class="tab-btn" onclick="showTab('sob',this)">🍮 Sobremesas</button>
+    <button class="tab-btn" data-pausado="natal-2026" onclick="showTab('sob',this)">🍮 Sobremesas</button>
     <button class="tab-btn" onclick="showTab('kit',this)">🎉 Kit Festa</button>
     <button class="tab-btn" onclick="showTab('outros',this)">🧁 Cupcakes & Mais</button>
     <button class="tab-btn" onclick="showTab('sal',this)">🥐 Salgados</button>
@@ -747,8 +748,8 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
     </div>
   </div>
 
-  <!-- ══ SOBREMESAS ══ -->
-  <div id="tab-sob" class="tab-content">
+  <!-- SOBREMESAS DESATIVADO TEMPORARIAMENTE (Natal 2026). Para reativar apos o Ano Novo: remova data-pausado="natal-2026" do botao e da secao, e a regra CSS [data-pausado]. Dados e precos preservados. -->
+  <div id="tab-sob" class="tab-content" data-pausado="natal-2026">
     <div class="order-section">
       <div class="order-section-title">🍮 Sobremesas & Tortas</div>
       <div class="step">

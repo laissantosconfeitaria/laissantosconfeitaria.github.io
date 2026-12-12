@@ -97,6 +97,10 @@
     transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--rose); }
+  .nav-links a { white-space: nowrap; }
+  @media (min-width: 681px) and (max-width: 1250px) { .nav-links { gap: 1.1rem; } }
+  .nav-links a.nav-natal { background: var(--rose); color: #fff; padding: 0.35rem 0.9rem; border-radius: 2rem; white-space: nowrap; }
+  .nav-links a.nav-natal:hover { background: var(--rose-dark); color: #fff; }
   .nav-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--rose-dark); font-size: 1.4rem; }
 
   @media (max-width: 680px) {
@@ -713,6 +717,7 @@
     bottom: auto !important; right: auto !important;
   }
 
+[data-pausado]{display:none!important}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VQS64MLCD"></script>
@@ -734,6 +739,7 @@
     <li><a href="#sobre" onclick="this.closest('.nav-links').classList.remove('open')">Minha História</a></li>
     <li><a href="#depoimentos" onclick="this.closest('.nav-links').classList.remove('open')">Clientes</a></li>
     <li><a href="cardapio.html" onclick="this.closest('.nav-links').classList.remove('open')">Cardápio · Faça seu Pedido</a></li>
+    <li><a href="natal.html" class="nav-natal" onclick="this.closest('.nav-links').classList.remove('open')">🎄 Natal</a></li>
     <li><a href="#orcamento" onclick="this.closest('.nav-links').classList.remove('open')">Orçamento</a></li>
     <li><a href="#contato" onclick="this.closest('.nav-links').classList.remove('open')">Contato</a></li>
   </ul>
@@ -1171,7 +1177,7 @@
       <button class="tab-btn active" onclick="showTab('bolos-dec')" style="font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:0.5rem 1rem; border-radius:2rem; border:1px solid var(--rose); background:var(--rose); color:#fff; cursor:pointer;">🎂 Bolos Decorados</button>
       <button class="tab-btn" onclick="showTab('bolos-simples')" style="font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:0.5rem 1rem; border-radius:2rem; border:1px solid var(--blush); background:transparent; color:var(--taupe); cursor:pointer;">🍰 Bolos Simples</button>
       <button class="tab-btn" onclick="showTab('doces')" style="font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:0.5rem 1rem; border-radius:2rem; border:1px solid var(--blush); background:transparent; color:var(--taupe); cursor:pointer;">🍬 Doces & Trufas</button>
-      <button class="tab-btn" onclick="showTab('sobremesas')" style="font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:0.5rem 1rem; border-radius:2rem; border:1px solid var(--blush); background:transparent; color:var(--taupe); cursor:pointer;">🍮 Sobremesas</button>
+      <button class="tab-btn" data-pausado="natal-2026" onclick="showTab('sobremesas')" style="font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:0.5rem 1rem; border-radius:2rem; border:1px solid var(--blush); background:transparent; color:var(--taupe); cursor:pointer;">🍮 Sobremesas</button>
       <button class="tab-btn" onclick="showTab('kitfesta')" style="font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:0.5rem 1rem; border-radius:2rem; border:1px solid var(--blush); background:transparent; color:var(--taupe); cursor:pointer;">🎉 Kit Festa</button>
       <button class="tab-btn" onclick="showTab('outros')" style="font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:0.5rem 1rem; border-radius:2rem; border:1px solid var(--blush); background:transparent; color:var(--taupe); cursor:pointer;">🧁 Cupcakes & Mais</button>
       <button class="tab-btn" onclick="showTab('salgados')" style="font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; padding:0.5rem 1rem; border-radius:2rem; border:1px solid var(--blush); background:transparent; color:var(--taupe); cursor:pointer;">🥐 Salgados</button>
@@ -1356,8 +1362,8 @@
       </div>
     </div>
 
-    <!-- TAB: SOBREMESAS -->
-    <div id="tab-sobremesas" class="tab-content" style="display:none;">
+    <!-- TAB: SOBREMESAS (desativado temporariamente - Natal 2026; reativar removendo data-pausado e a regra CSS [data-pausado]) -->
+    <div id="tab-sobremesas" class="tab-content" data-pausado="natal-2026" style="display:none;">
       <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:300; color:var(--dark); margin-bottom:1.5rem;">Sobremesas & Tortas</h3>
       <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1rem; margin-bottom:2rem;">
         <div style="background:#fff; border:0.5px solid var(--blush); border-radius:1rem; padding:1.2rem;">
