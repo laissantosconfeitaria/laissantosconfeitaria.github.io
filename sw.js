@@ -1,4 +1,4 @@
-const CACHE = 'ls-gestao-v72';
+const CACHE = 'ls-gestao-v73';
 const ASSETS = [
   'https://laissantosconfeitaria.github.io/gestao.html',
   'https://laissantosconfeitaria.github.io/icon-192.png',

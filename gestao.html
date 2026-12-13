@@ -329,7 +329,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <div class="sub">Painel de Gestão</div>
       <div id="versao-badge" style="margin-top:.5rem;display:inline-flex;align-items:center;gap:.35rem;background:rgba(93,191,122,.1);border:1px solid rgba(93,191,122,.2);border-radius:20px;padding:.15rem .6rem">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--verde);display:inline-block"></span>
-        <span style="font-size:.65rem;color:var(--verde);letter-spacing:.04em">v9.1 · ago/26</span>
+        <span style="font-size:.65rem;color:var(--verde);letter-spacing:.04em">v9.2 · dez/26</span>
       </div>
     </div>
     <nav>
@@ -757,6 +757,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
               <button class="np-tab" onclick="npTabOrc('sob',this)">🍮 Sobremesas</button>
               <button class="np-tab" onclick="npTabOrc('kit',this)">🎉 Kit Festa</button>
               <button class="np-tab" onclick="npTabOrc('outros',this)">🧁 Cupcakes+</button>
+              <button class="np-tab" onclick="npTabOrc('natal',this)">🎄 Natal</button>
               <button class="np-tab" onclick="npTabOrc('sal',this)">🥐 Salgados</button>
               <button class="np-tab" onclick="npTabOrc('unit',this)">🏷️ Unitários</button>
             </div>
@@ -860,6 +861,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
               <button class="np-tab" onclick="npTab('sob',this)">🍮 Sobremesas</button>
               <button class="np-tab" onclick="npTab('kit',this)">🎉 Kit Festa</button>
               <button class="np-tab" onclick="npTab('outros',this)">🧁 Cupcakes+</button>
+              <button class="np-tab" onclick="npTab('natal',this)">🎄 Natal</button>
               <button class="np-tab" onclick="npTab('sal',this)">🥐 Salgados</button>
               <button class="np-tab" onclick="npTab('unit',this)">🏷️ Unitários</button>
             </div>
@@ -1137,6 +1139,42 @@ tr:hover td{background:rgba(255,255,255,.02)}
                 <input type="text" id="obs-outros" placeholder="Ex: escrever 'Feliz Aniversário', cor específica, sabores dos docinhos..." style="width:100%;font-size:.83rem;padding:.55rem .75rem;border-radius:8px;border:1.5px solid var(--borda);background:var(--bg2);color:var(--texto);font-family:'DM Sans',sans-serif;outline:none" onfocus="this.style.borderColor='var(--rosa)'" onblur="this.style.borderColor='var(--borda)'">
               </div>
               <button class="btn btn-primary" style="margin-top:.85rem" onclick="npAddOutros()">+ Adicionar ao carrinho</button>
+            </div>
+
+            <div class="np-tab-content" id="np-natal">
+              <div class="np-step"><div class="np-step-label">🎄 Cardápio de Natal</div>
+                <div class="np-grid np-grid-wide" id="np-nat-item">
+                  <div style="grid-column:1/-1;font-size:.72rem;font-weight:500;color:var(--texto-dim);margin-top:.4rem">🍮 Sobremesas no box de acrílico</div>
+                  <div class="np-opt" data-unit="189" onclick="npSel(this,'np-nat-item')">Natal – Delícia de morango com brownie<div class="np-opt-sub">R$189 · 1,3 kg · serve 10 a 12</div></div>
+                  <div class="np-opt" data-unit="189" onclick="npSel(this,'np-nat-item')">Natal – Delícia de abacaxi com coco<div class="np-opt-sub">R$189 · 1,3 kg · serve 10 a 12</div></div>
+                  <div class="np-opt" data-unit="189" onclick="npSel(this,'np-nat-item')">Natal – Crocante de nozes<div class="np-opt-sub">R$189 · 1,3 kg · serve 10 a 12</div></div>
+                  <div class="np-opt" data-unit="189" onclick="npSel(this,'np-nat-item')">Natal – Banoffee artesanal<div class="np-opt-sub">R$189 · 1,3 kg · serve 10 a 12</div></div>
+                  <div class="np-opt" data-unit="189" onclick="npSel(this,'np-nat-item')">Natal – Merengue de morango<div class="np-opt-sub">R$189 · 1,3 kg · serve 10 a 12</div></div>
+                  <div class="np-opt" data-unit="189" onclick="npSel(this,'np-nat-item')">Natal – Bombom de morango<div class="np-opt-sub">R$189 · 1,3 kg · serve 10 a 12</div></div>
+                  <div class="np-opt" data-unit="189" onclick="npSel(this,'np-nat-item')">Natal – Bombom de uva<div class="np-opt-sub">R$189 · 1,3 kg · serve 10 a 12</div></div>
+                  <div class="np-opt" data-unit="219" onclick="npSel(this,'np-nat-item')">Natal – Duo Bueno Belga<div class="np-opt-sub">R$219 · 1,3 kg · serve 10 a 12</div></div>
+                  <div style="grid-column:1/-1;font-size:.72rem;font-weight:500;color:var(--texto-dim);margin-top:.4rem">🥧 Torta</div>
+                  <div class="np-opt" data-unit="219" onclick="npSel(this,'np-nat-item')">Natal – Cheesecake c/ geleia de frutas vermelhas<div class="np-opt-sub">R$219 · serve 10 pessoas</div></div>
+                  <div style="grid-column:1/-1;font-size:.72rem;font-weight:500;color:var(--texto-dim);margin-top:.4rem">🎁 Linha presenteável</div>
+                  <div class="np-opt" data-unit="19.9" onclick="npSel(this,'np-nat-item')">Natal – Mini tentação de Natal (sem morangos)<div class="np-opt-sub">R$19,90 · 150 g · individual</div></div>
+                  <div class="np-opt" data-unit="21.9" onclick="npSel(this,'np-nat-item')">Natal – Mini tentação de Natal (com morangos)<div class="np-opt-sub">R$21,90 · 150 g · individual</div></div>
+                  <div class="np-opt" data-unit="15.9" onclick="npSel(this,'np-nat-item')">Natal – Caixinha de brigadeiros (4 un)<div class="np-opt-sub">R$15,90 · individual c/ laço e tag</div></div>
+                  <div class="np-opt" data-unit="15.9" onclick="npSel(this,'np-nat-item')">Natal – Brownie de Natal em árvore<div class="np-opt-sub">R$15,90 · individual c/ laço e tag</div></div>
+                </div>
+              </div>
+              <div class="np-step">
+                <div class="np-step-label">Quantidade</div>
+                <div style="display:flex;align-items:center;gap:.75rem;margin-top:.4rem">
+                  <button class="qty-btn" onclick="npChgQ('nat',-1,1)">−</button>
+                  <span class="qty-num" id="np-q-nat">1</span>
+                  <button class="qty-btn" onclick="npChgQ('nat',1,1)">+</button>
+                  <span style="font-size:.78rem;color:var(--texto-sec)">unidades</span>
+                </div>
+              </div>
+              <div style="margin-top:.85rem">
+                <input type="text" id="obs-natal" placeholder="Observação do item (opcional)" style="width:100%;font-size:.83rem;padding:.55rem .75rem;border-radius:8px;border:1.5px solid var(--borda);background:var(--bg-card,#fff)">
+              </div>
+              <button class="btn btn-primary" style="margin-top:.85rem" onclick="npAddNatal()">+ Adicionar ao carrinho</button>
             </div>
 
             <!-- SALGADOS -->
@@ -1741,7 +1779,7 @@ function renderProdutos(){
 // (select populado pelo carrinho)
 
 // ========== NOVO PEDIDO: CARDÁPIO ABAS ==========
-let npQtys = {doc:25, out:1};
+let npQtys = {doc:25, out:1, nat:1};
 
 function npTab(id, el){
   document.querySelectorAll('.np-tab').forEach(t=>t.classList.remove('active'));
@@ -2069,6 +2107,16 @@ function npAddOutros(){
   document.querySelectorAll('#np-out-item .selected').forEach(e=>e.classList.remove('selected'));
   npQtys['out']=1;document.getElementById('np-q-out').textContent='1';
   if(document.getElementById('obs-outros')) document.getElementById('obs-outros').value='';
+}
+
+function npAddNatal(){
+  const item=npGetEl('np-nat-item');if(!item){notif('Escolha o item','error');return}
+  const qty=npQtys['nat']||1;const unit=parseFloat(item.dataset.unit||0);
+  const obs=document.getElementById('obs-natal')?.value.trim()||'';
+  npCarrAdd(`${item.firstChild.textContent.trim()}`,`${qty} unidade${qty>1?'s':''} · R$${unit.toFixed(2).replace('.',',')} cada${obs?'\nObs: '+obs:''}`,unit*qty);
+  document.querySelectorAll('#np-nat-item .selected').forEach(e=>e.classList.remove('selected'));
+  npQtys['nat']=1;document.getElementById('np-q-nat').textContent='1';
+  if(document.getElementById('obs-natal')) document.getElementById('obs-natal').value='';
 }
 
 function npAddSalgado(){
@@ -3229,6 +3277,7 @@ function renderProdChart(){
   const normNome=n=>n.replace(/[\u{1F300}-\u{1FFFF}]|\u{FE0F}/gu,'').trim();
   function catProduto(nome){
     const n=nome.toLowerCase();
+    if(n.includes('natal')) return 'Natal';
     if(n.includes('bolo decorado')||n.includes('bolo personalizado')) return 'Bolo Decorado';
     if(n.includes('bolo simples')||n.includes('bolo de')) return 'Bolo Simples';
     if(n.includes('vulcão')||n.includes('vulcao')) return 'Bolo Vulcão';
@@ -3649,6 +3698,7 @@ function renderDashboard(){
   const normNome=n=>n.replace(/[\u{1F300}-\u{1FFFF}]|\u{FE0F}/gu,'').trim().split('\n')[0].trim();
   function catProduto(nome){
     const n=nome.toLowerCase();
+    if(n.includes('natal')) return 'Natal';
     if(n.includes('bolo decorado')||n.includes('bolo personalizado')) return 'Bolo Decorado';
     if(n.includes('bolo simples')||n.includes('bolo de')) return 'Bolo Simples';
     if(n.includes('vulcão')||n.includes('vulcao')) return 'Bolo Vulcão';
@@ -4076,6 +4126,7 @@ function renderRelMensal(){
   const normNomeM=n=>n.replace(/[\u{1F300}-\u{1FFFF}]|\u{FE0F}/gu,'').trim();
   function catProdutoM(nome){
     const n=nome.toLowerCase();
+    if(n.includes('natal')) return 'Natal';
     if(n.includes('bolo decorado')||n.includes('bolo personalizado')) return 'Bolo Decorado';
     if(n.includes('bolo simples')||n.includes('bolo de')) return 'Bolo Simples';
     if(n.includes('vulcão')||n.includes('vulcao')) return 'Bolo Vulcão';
