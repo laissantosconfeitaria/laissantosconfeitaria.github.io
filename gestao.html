@@ -337,7 +337,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <div class="sub">Painel de Gestão</div>
       <div id="versao-badge" style="margin-top:.5rem;display:inline-flex;align-items:center;gap:.35rem;background:rgba(93,191,122,.1);border:1px solid rgba(93,191,122,.2);border-radius:20px;padding:.15rem .6rem">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--verde);display:inline-block"></span>
-        <span style="font-size:.65rem;color:var(--verde);letter-spacing:.04em">v9.4 · dez/26</span>
+        <span style="font-size:.65rem;color:var(--verde);letter-spacing:.04em">v9.5 · dez/26</span>
       </div>
     </div>
     <nav>
@@ -357,7 +357,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
         🔔 Ativar notificações
       </button>
       <button class="logout-btn" onclick="logout()">⎋ Sair do painel</button>
-      <button class="logout-btn" style="margin-top:.4rem;opacity:.75" onclick="if(bioAtivo()){bioDesativar()}else{localStorage.removeItem('ls_bio_nao');sessionStorage.removeItem('ls_bio_adiado');bioOferecer();if(!bioSuportado())notif('Este aparelho não suporta digital','error')}">👆 Digital: ativar/desativar</button>
+      <button class="logout-btn" style="margin-top:.4rem;opacity:.75" onclick="bioMenu()">👆 Digital: ativar/desativar</button>
     </div>
   </div>
 
@@ -1644,7 +1644,7 @@ async function bioRegistrar(){
     }});
     localStorage.setItem(BIO_KEY,_b64(cred.rawId));
     notif('Digital ativada ✓');
-  }catch(e){notif('Não foi possível ativar a digital','error')}
+  }catch(e){notif('Digital não ativada: '+(e&&e.name==='NotAllowedError'?'cancelada ou bloqueio de tela não configurado no celular':(e&&e.name)||'erro'),'error')}
 }
 async function bioLogin(){
   if(!bioAtivo()) return;
@@ -1660,6 +1660,12 @@ async function bioLogin(){
     const er=document.getElementById('login-error');
     er.textContent='Digital não reconhecida. Use a senha.';er.style.display='block';
   }
+}
+async function bioMenu(){
+  if(bioAtivo()){bioDesativar();return}
+  localStorage.removeItem('ls_bio_nao');sessionStorage.removeItem('ls_bio_adiado');
+  if(!bioSuportado()){notif('Este navegador não suporta digital','error');return}
+  await bioRegistrar();
 }
 function bioAdiar(){
   document.getElementById('bio-banner').style.display='none';
@@ -3160,9 +3166,10 @@ function renderOrcamentos(){
           </select>
         </div>
       </div>
-      <div style="padding:.6rem 1rem;font-size:.8rem;color:var(--texto-sec);border-bottom:1px solid var(--borda)">
-        ${itensStr}${adic.length?`<span style="color:var(--texto-dim)"> · +${adic.map(a=>a.nome).join(', ')}</span>`:''}
+      <div onclick="orcToggleDet('l${orc.id}')" style="padding:.6rem 1rem;font-size:.8rem;color:var(--texto-sec);border-bottom:1px solid var(--borda);cursor:pointer;display:flex;justify-content:space-between;gap:.5rem">
+        <span>${itensStr}${adic.length?`<span style="color:var(--texto-dim)"> · +${adic.map(a=>a.nome).join(', ')}</span>`:''}</span><span id="orc-arr-l${orc.id}" style="color:var(--texto-dim)">▾</span>
       </div>
+      <div id="orc-det-l${orc.id}" style="display:none;padding:.3rem 1rem;border-bottom:1px solid var(--borda)">${orcDetalheHtml(orc)}</div>
       <div style="display:flex;gap:.5rem;padding:.75rem 1rem;flex-wrap:wrap">
         <button onclick="abrirModalOrcamento(${orc.id})" style="flex:1;min-width:60px;padding:.5rem;border-radius:8px;border:1.5px solid var(--borda);background:var(--bg2);color:var(--texto-sec);cursor:pointer;font-size:.8rem;font-family:'DM Sans',sans-serif">✏️ Editar</button>
         <button onclick="orcGerarWhatsAppSalvo(${orc.id})" style="flex:1;min-width:60px;padding:.5rem;border-radius:8px;border:1.5px solid rgba(37,211,102,.3);background:rgba(37,211,102,.08);color:#25D366;cursor:pointer;font-size:.8rem;font-family:'DM Sans',sans-serif">💬 WhatsApp</button>
@@ -3211,10 +3218,13 @@ function orcAtualizarAvisos(){
     const n=orcNivel(o),dias=orcDiasParado(o),ev=orcDiasParaEvento(o);
     const dt=o.data?new Date(o.data+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'—';
     h+=`<div style="border-left:4px solid ${ORC_COR[n]};background:var(--bg2);border-radius:8px;padding:.55rem .7rem;margin-bottom:.45rem">
+      <div onclick="orcToggleDet('d${o.id}')" style="cursor:pointer">
       <div style="display:flex;justify-content:space-between;gap:.5rem;font-size:.84rem">
         <span><b style="color:var(--roxo);font-size:.72rem">${o.numero?fmtNumOrc(o.numero):''}</b> ${o.cliente}</span>
-        <span style="color:var(--amarelo);white-space:nowrap">${fmtBRL(o.total||0)}</span></div>
-      <div style="font-size:.73rem;color:var(--texto-sec);margin:.15rem 0 .4rem">📅 ${dt}${ev!==null&&ev>=0?` (em ${ev}d)`:''} · parado há ${dias} dia${dias===1?'':'s'}${o.cobradoEm?` · cobrado em ${o.cobradoEm}`:''}</div>
+        <span style="color:var(--amarelo);white-space:nowrap">${fmtBRL(o.total||0)} <span id="orc-arr-d${o.id}" style="color:var(--texto-dim)">▾</span></span></div>
+      <div style="font-size:.73rem;color:var(--texto-sec);margin:.15rem 0 .4rem">📅 ${dt}${ev!==null&&ev>=0?` (em ${ev}d)`:''} · parado há ${dias} dia${dias===1?'':'s'}${o.cobradoEm?` · cobrado em ${o.cobradoEm}`:''}</div></div>
+      <div id="orc-det-d${o.id}" style="display:none;background:var(--card);border-radius:8px;padding:.3rem .6rem;margin-bottom:.5rem">${orcDetalheHtml(o)}
+        <button onclick="abrirModalOrcamento(${o.id})" style="width:100%;margin:.2rem 0 .3rem;padding:.45rem;border-radius:7px;border:1px solid var(--borda);background:var(--bg2);color:var(--texto);cursor:pointer;font-size:.78rem">✏️ Editar orçamento</button></div>
       <div style="display:flex;gap:.4rem;flex-wrap:wrap">
         <button onclick="orcConverterPedidoSalvo(${o.id})" style="flex:2;padding:.4rem;border-radius:7px;border:1px solid var(--rosa-dim);background:var(--rosa-glow);color:var(--rosa);cursor:pointer;font-size:.75rem">✓ Converter em pedido</button>
         <button onclick="orcCobrar(${o.id})" style="flex:1;padding:.4rem;border-radius:7px;border:1px solid rgba(37,211,102,.3);background:rgba(37,211,102,.08);color:#25D366;cursor:pointer;font-size:.75rem">💬 Cobrar</button>
@@ -3222,6 +3232,23 @@ function orcAtualizarAvisos(){
       </div></div>`;
   });
   box.innerHTML=h+'</div>';
+}
+
+function orcDetalheHtml(o){
+  const it=(o.itens||[]).map(i=>`<div style="padding:.4rem 0;border-bottom:1px dashed var(--borda)">
+    <div style="display:flex;justify-content:space-between;gap:.5rem"><span style="font-weight:500">${normP(i.nome)}</span><span style="color:var(--amarelo);white-space:nowrap">${fmtBRL(i.preco||0)}</span></div>
+    ${i.detalhe?`<div style="font-size:.74rem;color:var(--texto-sec);white-space:pre-line;margin-top:.15rem">${i.detalhe}</div>`:''}</div>`).join('');
+  const ad=(o.adicionais||[]).map(a=>`<div style="display:flex;justify-content:space-between;padding:.3rem 0;font-size:.78rem;color:var(--texto-sec)"><span>+ ${a.nome}</span><span>${fmtBRL(a.val||0)}</span></div>`).join('');
+  return `<div style="font-size:.82rem;padding:.2rem 0 .5rem">${it||'<i>Sem itens</i>'}${ad}
+    ${o.obs?`<div style="font-size:.76rem;color:var(--texto-dim);margin-top:.4rem">📝 ${o.obs}</div>`:''}
+    <div style="display:flex;justify-content:space-between;margin-top:.5rem;font-weight:600"><span>Total</span><span style="color:var(--amarelo)">${fmtBRL(o.total||0)}</span></div></div>`;
+}
+function orcToggleDet(k){
+  const el=document.getElementById('orc-det-'+k),ar=document.getElementById('orc-arr-'+k);
+  if(!el) return;
+  const abrir=el.style.display==='none';
+  el.style.display=abrir?'block':'none';
+  if(ar) ar.textContent=abrir?'▴':'▾';
 }
 function orcCobrar(id){
   const orcs=getData('orcamentos'),i=orcs.findIndex(o=>o.id==id);
@@ -4908,6 +4935,7 @@ if(sessionStorage.getItem('ls_logado')){
   document.getElementById('login-screen').style.display='none';
   document.getElementById('app').style.display='block';
   initApp();
+  setTimeout(bioOferecer,800);
 }
 bioInit();
 </script>
