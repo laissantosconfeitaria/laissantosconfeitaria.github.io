@@ -315,12 +315,20 @@ tr:hover td{background:rgba(255,255,255,.02)}
     <div class="login-logo">✦ Lais Santos</div>
     <div class="login-sub">CONFEITARIA · GESTÃO</div>
     <input type="password" id="login-input" placeholder="Senha de acesso" onkeydown="if(event.key==='Enter')doLogin()">
-    <button onclick="doLogin()">Entrar</button>
+    <button id="bio-btn" onclick="bioLogin()" style="display:none;margin-bottom:.6rem">👆 Entrar com digital</button>
+    <button onclick="doLogin()">Entrar com senha</button>
     <div class="login-error" id="login-error">Senha incorreta. Tente novamente.</div>
   </div>
 </div>
 
 <!-- APP -->
+<div id="bio-banner" style="display:none;position:fixed;left:.75rem;right:.75rem;bottom:.75rem;z-index:900;background:var(--card);border:1px solid var(--rosa-dim);border-radius:14px;padding:.85rem 1rem;box-shadow:0 6px 24px rgba(0,0,0,.35)">
+  <div style="font-size:.88rem;margin-bottom:.6rem">👆 Ativar entrada com digital neste aparelho? A senha continua funcionando.</div>
+  <div style="display:flex;gap:.5rem">
+    <button onclick="bioRegistrar()" style="flex:2;padding:.55rem;border-radius:8px;border:none;background:var(--rosa);color:#fff;cursor:pointer;font-size:.82rem">Ativar</button>
+    <button onclick="bioAdiar()" style="flex:1;padding:.55rem;border-radius:8px;border:1px solid var(--borda);background:var(--bg2);color:var(--texto-sec);cursor:pointer;font-size:.82rem">Agora não</button>
+  </div>
+</div>
 <div id="app">
   <!-- SIDEBAR -->
   <div class="sidebar" id="sidebar">
@@ -329,13 +337,13 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <div class="sub">Painel de Gestão</div>
       <div id="versao-badge" style="margin-top:.5rem;display:inline-flex;align-items:center;gap:.35rem;background:rgba(93,191,122,.1);border:1px solid rgba(93,191,122,.2);border-radius:20px;padding:.15rem .6rem">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--verde);display:inline-block"></span>
-        <span style="font-size:.65rem;color:var(--verde);letter-spacing:.04em">v9.2 · dez/26</span>
+        <span style="font-size:.65rem;color:var(--verde);letter-spacing:.04em">v9.4 · dez/26</span>
       </div>
     </div>
     <nav>
       <a class="active" data-page="dashboard" onclick="showPage('dashboard')"><span class="icon">◈</span> Dashboard</a>
       <a data-page="agenda" onclick="showPage('agenda')"><span class="icon">📅</span> Agenda</a>
-      <a data-page="orcamentos" onclick="showPage('orcamentos')"><span class="icon">💰</span> Orçamentos</a>
+      <a data-page="orcamentos" onclick="showPage('orcamentos')"><span class="icon">💰</span> Orçamentos <span id="orc-badge" style="display:none;margin-left:.4rem;background:var(--vermelho);color:#fff;border-radius:99px;font-size:.65rem;font-weight:600;padding:.1rem .45rem"></span></a>
       <a data-page="pedidos" onclick="showPage('pedidos')"><span class="icon">♡</span> Pedidos</a>
       <a data-page="despesas" onclick="showPage('despesas')"><span class="icon">⊟</span> Despesas</a>
       <a data-page="relatorios" onclick="showPage('relatorios')"><span class="icon">◎</span> Relatórios</a>
@@ -349,6 +357,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
         🔔 Ativar notificações
       </button>
       <button class="logout-btn" onclick="logout()">⎋ Sair do painel</button>
+      <button class="logout-btn" style="margin-top:.4rem;opacity:.75" onclick="if(bioAtivo()){bioDesativar()}else{localStorage.removeItem('ls_bio_nao');sessionStorage.removeItem('ls_bio_adiado');bioOferecer();if(!bioSuportado())notif('Este aparelho não suporta digital','error')}">👆 Digital: ativar/desativar</button>
     </div>
   </div>
 
@@ -361,6 +370,8 @@ tr:hover td{background:rgba(255,255,255,.02)}
         <h1>Dashboard</h1>
         <p id="dash-data">Visão geral do seu negócio</p>
       </div>
+
+      <div id="dash-orc-pend"></div>
 
       <!-- ATALHOS RÁPIDOS -->
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1.5rem">
@@ -1613,20 +1624,87 @@ function fmtDetalhe(detalhe){
   }).join('');
 }
 
+
+// ========== DIGITAL (WebAuthn, trava local do aparelho) ==========
+const BIO_KEY='ls_bio_cred';
+function bioSuportado(){return !!(window.PublicKeyCredential&&navigator.credentials&&navigator.credentials.create)}
+function bioAtivo(){return !!localStorage.getItem(BIO_KEY)}
+function _b64(buf){return btoa(String.fromCharCode(...new Uint8Array(buf)))}
+function _unb64(str){return Uint8Array.from(atob(str),c=>c.charCodeAt(0))}
+async function bioRegistrar(){
+  document.getElementById('bio-banner').style.display='none';
+  try{
+    const cred=await navigator.credentials.create({publicKey:{
+      challenge:crypto.getRandomValues(new Uint8Array(32)),
+      rp:{name:'Lais Santos Confeitaria',id:location.hostname},
+      user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'lais',displayName:'Lais Santos'},
+      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},
+      timeout:60000
+    }});
+    localStorage.setItem(BIO_KEY,_b64(cred.rawId));
+    notif('Digital ativada ✓');
+  }catch(e){notif('Não foi possível ativar a digital','error')}
+}
+async function bioLogin(){
+  if(!bioAtivo()) return;
+  try{
+    await navigator.credentials.get({publicKey:{
+      challenge:crypto.getRandomValues(new Uint8Array(32)),
+      rpId:location.hostname,
+      allowCredentials:[{type:'public-key',id:_unb64(localStorage.getItem(BIO_KEY)),transports:['internal']}],
+      userVerification:'required',timeout:60000
+    }});
+    entrarNoApp();
+  }catch(e){
+    const er=document.getElementById('login-error');
+    er.textContent='Digital não reconhecida. Use a senha.';er.style.display='block';
+  }
+}
+function bioAdiar(){
+  document.getElementById('bio-banner').style.display='none';
+  try{sessionStorage.setItem('ls_bio_adiado','1')}catch{}
+}
+function bioOferecer(){
+  if(bioSuportado()&&!bioAtivo()&&!sessionStorage.getItem('ls_bio_adiado')&&localStorage.getItem('ls_bio_nao')!=='1'){
+    PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?.().then(ok=>{
+      if(ok) document.getElementById('bio-banner').style.display='block';
+    }).catch(()=>{});
+  }
+}
+function bioDesativar(){
+  if(!confirm('Desativar a entrada com digital neste aparelho?'))return;
+  localStorage.removeItem(BIO_KEY);
+  localStorage.setItem('ls_bio_nao','1');
+  notif('Digital desativada');
+}
+function bioInit(){
+  if(bioSuportado()&&bioAtivo()){
+    document.getElementById('bio-btn').style.display='block';
+    if(!sessionStorage.getItem('ls_logado')) setTimeout(bioLogin,400);
+  }
+}
+
 // ========== LOGIN ==========
+function entrarNoApp(){
+  sessionStorage.setItem('ls_logado','1');
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').style.display='block';
+  initApp();
+  bioOferecer();
+}
 function doLogin(){
   const v=document.getElementById('login-input').value;
   if(v===SENHA){
-    sessionStorage.setItem('ls_logado','1');
-    document.getElementById('login-screen').style.display='none';
-    document.getElementById('app').style.display='block';
-    initApp();
+    entrarNoApp();
   } else {
+    document.getElementById('login-error').textContent='Senha incorreta. Tente novamente.';
     document.getElementById('login-error').style.display='block';
     document.getElementById('login-input').value='';
   }
 }
 function logout(){
+  sessionStorage.removeItem('ls_logado');
   document.getElementById('app').style.display='none';
   document.getElementById('login-screen').style.display='flex';
   document.getElementById('login-input').value='';
@@ -2381,6 +2459,7 @@ function abrirModalNovoPedido(){
 }
 
 function fecharModalNovoPedido(){
+  _orcIdParaPedido=null;_orcNumeroParaPedido=null;
   const mnp=document.getElementById('modal-novo-pedido');
   mnp.style.display='none';
   mnp.style.zIndex='490';
@@ -2391,6 +2470,7 @@ function fecharModalNovoPedido(){
 
 // ===== NUMERAÇÃO DE PEDIDOS / ORÇAMENTOS =====
 let _orcNumeroParaPedido=null;
+let _orcIdParaPedido=null;
 function proximoNumero(){
   // Pega o maior número já usado entre pedidos e orçamentos
   const pedidos = getData('pedidos');
@@ -2419,11 +2499,22 @@ function salvarPedido(){
   const{total}=calcTotais();
   const produtosNomes=carrinho.map(i=>i.nome.replace(/^[^\w\s]+\s/,''));
   const _numPed=_orcNumeroParaPedido||proximoNumero(); _orcNumeroParaPedido=null;
+  const _orcConvId=_orcIdParaPedido; _orcIdParaPedido=null;
   const novoPedido={id:Date.now(),numero:_numPed,data,hora,local,cliente,valor:total,status,canal,obs,produtos:produtosNomes,itens:carrinho.map(i=>({nome:i.nome,detalhe:i.detalhe,preco:i.preco})),extra:{desc:extraDesc,val:extraV}};
   const pedidos=getData('pedidos');
   pedidos.push(novoPedido);
   setData('pedidos',pedidos);
   addLog('pedido',`Novo pedido — ${novoPedido.cliente}`,`${fmtNumPedido(novoPedido.numero)||''} · ${fmtBRL(novoPedido.valor)} · ${novoPedido.data}`);
+  if(_orcConvId){
+    const _orcsAll=getData('orcamentos');
+    const _o=_orcsAll.find(o=>o.id==_orcConvId);
+    if(_o){
+      setData('orcamentos',_orcsAll.filter(o=>o.id!=_orcConvId));
+      addLog('orcamento',`Orçamento convertido em pedido — ${_o.cliente}`,`${fmtNumOrc(_o.numero||0)} → ${fmtNumPedido(novoPedido.numero)}`);
+      if(document.getElementById('page-orcamentos').classList.contains('active')) renderOrcamentos();
+    }
+  }
+  orcAtualizarAvisos();
   carrinho=[];
   renderCarrinho();
   document.getElementById('extra-desc').value='';
@@ -3035,6 +3126,7 @@ function salvarOrcamento(){
   fecharModalOrcamento();
   tocar('orcamento');
   notif('Orçamento salvo ✓');
+  orcAtualizarAvisos();
   if(document.getElementById('page-orcamentos').classList.contains('active')) renderOrcamentos();
 }
 
@@ -3055,7 +3147,7 @@ function renderOrcamentos(){
       <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:.85rem 1rem;background:var(--bg2);border-bottom:1px solid var(--borda)">
         <div style="flex:1;min-width:0">
           <div style="font-size:.95rem;font-weight:600;color:var(--texto)">${orc.numero?`<span style="font-size:.75rem;color:var(--roxo);font-weight:500;margin-right:.4rem">${fmtNumOrc(orc.numero)}</span>`:''}${orc.cliente}</div>
-          <div style="font-size:.75rem;color:var(--texto-sec);margin-top:.1rem">📅 ${dt}</div>
+          <div style="font-size:.75rem;color:var(--texto-sec);margin-top:.1rem">📅 ${dt}${(orc.status==='pendente'||orc.status==='enviado')?` · <span style="color:${ORC_COR[orcNivel(orc)]}">parado há ${orcDiasParado(orc)}d</span>`:''}${orc.cobradoEm?` · cobrado ${orc.cobradoEm}`:''}${orc.motivoPerda&&orc.status==='recusado'?` · motivo: ${orc.motivoPerda}`:''}</div>
           ${orc.obs?`<div style="font-size:.73rem;color:var(--texto-dim);margin-top:.1rem">📝 ${orc.obs}</div>`:''}
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;flex-shrink:0;margin-left:.75rem">
@@ -3083,17 +3175,95 @@ function renderOrcamentos(){
   cont.innerHTML=html;
 }
 
+
+// ===== ORÇAMENTOS PENDENTES: AVISOS =====
+function orcDiasParado(o){
+  const t=o.createdAt||o.id||Date.now();
+  return Math.max(0,Math.floor((Date.now()-t)/86400000));
+}
+function orcDiasParaEvento(o){
+  if(!o.data) return null;
+  const d=new Date(o.data+'T12:00:00'),h=new Date();h.setHours(12,0,0,0);
+  return Math.round((d-h)/86400000);
+}
+function orcNivel(o){
+  const dias=orcDiasParado(o), ev=orcDiasParaEvento(o);
+  if(ev!==null&&ev>=0&&ev<15) return 3;
+  if(dias>=7) return 2;
+  if(dias>=3) return 1;
+  return 0;
+}
+const ORC_COR=['var(--texto-dim)','var(--amarelo)','#f0922e','var(--vermelho)'];
+function orcPendentes(){
+  return getData('orcamentos').filter(o=>(o.status||'pendente')==='pendente'||o.status==='enviado')
+    .sort((a,b)=>orcNivel(b)-orcNivel(a)||orcDiasParado(b)-orcDiasParado(a));
+}
+function orcAtualizarAvisos(){
+  const pend=orcPendentes();
+  const b=document.getElementById('orc-badge');
+  if(b){const n=pend.filter(o=>orcNivel(o)>=1).length;b.textContent=n;b.style.display=n?'inline-block':'none';}
+  const box=document.getElementById('dash-orc-pend');
+  if(!box) return;
+  if(!pend.length){box.innerHTML='';return;}
+  let h=`<div style="background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:.9rem 1rem;margin-bottom:1.5rem">
+    <div style="font-weight:600;font-size:.92rem;margin-bottom:.6rem">⏳ Orçamentos aguardando resposta <span style="color:var(--texto-dim);font-weight:400">(${pend.length})</span></div>`;
+  pend.forEach(o=>{
+    const n=orcNivel(o),dias=orcDiasParado(o),ev=orcDiasParaEvento(o);
+    const dt=o.data?new Date(o.data+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'—';
+    h+=`<div style="border-left:4px solid ${ORC_COR[n]};background:var(--bg2);border-radius:8px;padding:.55rem .7rem;margin-bottom:.45rem">
+      <div style="display:flex;justify-content:space-between;gap:.5rem;font-size:.84rem">
+        <span><b style="color:var(--roxo);font-size:.72rem">${o.numero?fmtNumOrc(o.numero):''}</b> ${o.cliente}</span>
+        <span style="color:var(--amarelo);white-space:nowrap">${fmtBRL(o.total||0)}</span></div>
+      <div style="font-size:.73rem;color:var(--texto-sec);margin:.15rem 0 .4rem">📅 ${dt}${ev!==null&&ev>=0?` (em ${ev}d)`:''} · parado há ${dias} dia${dias===1?'':'s'}${o.cobradoEm?` · cobrado em ${o.cobradoEm}`:''}</div>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+        <button onclick="orcConverterPedidoSalvo(${o.id})" style="flex:2;padding:.4rem;border-radius:7px;border:1px solid var(--rosa-dim);background:var(--rosa-glow);color:var(--rosa);cursor:pointer;font-size:.75rem">✓ Converter em pedido</button>
+        <button onclick="orcCobrar(${o.id})" style="flex:1;padding:.4rem;border-radius:7px;border:1px solid rgba(37,211,102,.3);background:rgba(37,211,102,.08);color:#25D366;cursor:pointer;font-size:.75rem">💬 Cobrar</button>
+        <button onclick="orcDescartar(${o.id})" style="padding:.4rem .6rem;border-radius:7px;border:1px solid rgba(240,96,96,.3);background:rgba(240,96,96,.08);color:var(--vermelho);cursor:pointer;font-size:.75rem">Descartar</button>
+      </div></div>`;
+  });
+  box.innerHTML=h+'</div>';
+}
+function orcCobrar(id){
+  const orcs=getData('orcamentos'),i=orcs.findIndex(o=>o.id==id);
+  if(i<0) return;
+  const o=orcs[i];
+  const nome=(o.cliente||'').split(' ')[0];
+  const dt=o.data?new Date(o.data+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'';
+  const txt=`Oi, ${nome}! Passando para saber se você conseguiu avaliar o orçamento ${o.numero?fmtNumOrc(o.numero):''}.${dt?` Ainda tenho a data de ${dt} disponível 💛`:''} Qualquer dúvida, é só me chamar!`;
+  orcs[i].cobradoEm=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+  setData('orcamentos',orcs);
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`,'_blank');
+  orcAtualizarAvisos();
+  if(document.getElementById('page-orcamentos').classList.contains('active')) renderOrcamentos();
+}
+function orcDescartar(id){
+  const motivo=prompt('Motivo? (preço / data indisponível / sem resposta / outro)','sem resposta');
+  if(motivo===null) return;
+  const orcs=getData('orcamentos'),i=orcs.findIndex(o=>o.id==id);
+  if(i<0) return;
+  orcs[i].status='recusado';orcs[i].motivoPerda=motivo.trim()||'não informado';
+  setData('orcamentos',orcs);
+  addLog('orcamento',`Orçamento perdido — ${orcs[i].cliente}`,`${fmtNumOrc(orcs[i].numero||0)} · ${orcs[i].motivoPerda}`);
+  orcAtualizarAvisos();
+  if(document.getElementById('page-orcamentos').classList.contains('active')) renderOrcamentos();
+}
+
 function orcAlterarStatus(id,status){
   const orcs=getData('orcamentos');
   const idx=orcs.findIndex(o=>o.id==id);
-  if(idx>=0){orcs[idx].status=status;setData('orcamentos',orcs);}
+  if(idx>=0){
+    orcs[idx].status=status;
+    if(status==='recusado'){const m=prompt('Motivo? (preço / data indisponível / sem resposta / outro)',orcs[idx].motivoPerda||'sem resposta');if(m!==null) orcs[idx].motivoPerda=m.trim()||'não informado';}
+    setData('orcamentos',orcs);
+  }
   notif('Status atualizado');
+  orcAtualizarAvisos();
 }
 
 function orcExcluir(id){
   if(!confirm('Excluir este orçamento?'))return;
   setData('orcamentos',getData('orcamentos').filter(o=>o.id!=id));
-  renderOrcamentos();
+  renderOrcamentos();orcAtualizarAvisos();
 }
 
 function orcGerarWhatsAppSalvo(id){
@@ -3116,6 +3286,7 @@ function orcConverterPedidoSalvo(id){
   if(!orc)return;
   carrinho=(orc.itens||[]).map(i=>({...i, id:Date.now()+Math.random()}));
   _orcNumeroParaPedido=orc.numero||null; // preserva numero do orçamento
+  _orcIdParaPedido=orc.id;
   _modoOrcamento = false;
   abrirModalNovoPedido();
   // Preenche campos após modal estar visível
@@ -3542,6 +3713,7 @@ function renderDespesas(){
 // ========== DASHBOARD ==========
 let chartLinha,chartProd,chartBarras,chartCanal;
 function renderDashboard(){
+  orcAtualizarAvisos();
   const pedidos=getData('pedidos');
   const despesas=getData('despesas');
   const mes=mesAtual();
@@ -4737,6 +4909,7 @@ if(sessionStorage.getItem('ls_logado')){
   document.getElementById('app').style.display='block';
   initApp();
 }
+bioInit();
 </script>
 <script>
 // Limpa caches corrompidos se a página carregar corretamente
