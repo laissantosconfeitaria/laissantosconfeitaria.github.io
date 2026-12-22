@@ -403,6 +403,28 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
   .natal-banner-btn { background:var(--rose); color:#fff; font-size:.75rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; padding:.5rem 1.1rem; border-radius:2rem; white-space:nowrap; }
   .tab-btn.tab-natal { border-color:var(--rose); color:var(--rose-dark); text-decoration:none; display:inline-block; }
 [data-pausado]{display:none!important}
+
+  /* FASE 1 */
+  .opt-extra { font-size: 0.74rem; color: var(--rose-dark); font-weight: 600; margin-top: 0.3rem; }
+  .qty-hint { font-size: 0.75rem; color: var(--taupe); margin-left: 0.5rem; }
+  .ci-price { font-size: 0.85rem; color: var(--rose-dark); font-weight: 500; margin-top: 0.2rem; }
+  .ci-consulta { color: var(--taupe); font-weight: 400; font-style: italic; }
+  .ci-qty { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+  .ci-qty .qty-btn { width: 36px; height: 36px; }
+  .ci-remove { min-width: 40px; min-height: 40px; font-size: 1rem; }
+  .toast.has-action { pointer-events: auto; display: flex; align-items: center; gap: 1rem; }
+  .toast-undo { background: none; border: 1px solid rgba(255,255,255,.7); color: #fff; border-radius: 1rem; padding: 0.25rem 0.8rem; cursor: pointer; font-size: 0.8rem; font-family: inherit; }
+  .cart-bar { position: fixed; left: 50%; transform: translateX(-50%) translateY(120%); bottom: 0.8rem; width: calc(100% - 1.6rem); max-width: 560px; z-index: 250;
+              display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--rose-dark); color: #fff; border: none; border-radius: 2rem;
+              padding: 0.85rem 1.3rem; font-family: inherit; font-size: 0.9rem; font-weight: 500; cursor: pointer; box-shadow: 0 6px 24px rgba(0,0,0,.25);
+              transition: transform .3s ease; pointer-events: none; }
+  .cart-bar.show { transform: translateX(-50%) translateY(0); pointer-events: auto; }
+  .cb-left { display: flex; flex-direction: column; text-align: left; line-height: 1.25; }
+  .cb-total { font-size: 0.78rem; opacity: .9; }
+  .cb-cta { white-space: nowrap; }
+  body.has-cartbar .wa-float { bottom: 5.4rem; }
+  body.has-cartbar .toast { bottom: 5.4rem; }
+  @media (max-width: 600px) { .qty-wrap { flex-wrap: wrap; row-gap: 0.4rem; } .qty-hint { flex-basis: 100%; margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -597,6 +619,7 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
       <div class="step">
         <div class="step-header"><div class="step-num">3</div><div class="step-label">Escolha o(s) recheio(s)</div><span class="step-hint">até 2 sabores</span></div>
         <p class="multi-note">Clique para selecionar/desselecionar. Máximo 2 recheios.</p>
+        <p class="multi-note" id="rec-extra-note">Recheios Especial e Premium têm adicional: escolha o tamanho acima para ver o valor.</p>
         <div class="options-grid wide" id="g-dec-rec">
           <div class="opt-card" onclick="multi(this,'g-dec-rec',2)"><div class="opt-badge badge-trad">Tradicional</div><div class="opt-name">Brigadeiro gourmet 50% cacau</div></div>
           <div class="opt-card" onclick="multi(this,'g-dec-rec',2)"><div class="opt-badge badge-trad">Tradicional</div><div class="opt-name">Beijinho de coco</div></div>
@@ -726,21 +749,29 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
           <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Docinhos Tradicionais</div><div class="si-desc">Brigadeiro, beijinho, bicho de pé, limão, maracujá, dois amores, churros, prestígio, ninho</div><div class="si-price">25un R$ 55 · 50un R$ 110 · 100un R$ 209</div></div>
           <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Docinhos Especiais</div><div class="si-desc">Surpresa de uva, Oreo, pistache, cajuzinho, Romeu e Julieta, ninho com nutella, olho de sogra, banoffee</div><div class="si-price">25un R$ 83 · 50un R$ 132 · 100un R$ 242</div></div>
           <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Caixa Degustação</div><div class="si-desc">Doces variados em caixa pétala</div><div class="si-price">15 doces R$ 61 · 20 doces R$ 77 · 25 doces R$ 110</div></div>
-          <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Trufas de Chocolate</div><div class="si-desc">Brigadeiro · Beijinho · Dois amores · Prestígio · Doce de leite · Brigadeiro branco</div><div class="si-price">R$ 4,84/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Trufas com Frutas</div><div class="si-desc">Morango, damasco, ameixa, uva, abacaxi, cereja</div><div class="si-price">R$ 5,83/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Copinho de Chocolate com Cereja</div><div class="si-price">R$ 4,84/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Bombom Negresco</div><div class="si-price">R$ 5,50/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Trufa Meio Amarga (cacau 50%)</div><div class="si-price">Cento R$ 302,50</div></div>
+          <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Trufas de Chocolate</div><div class="si-desc">Brigadeiro · Beijinho · Dois amores · Prestígio · Doce de leite · Brigadeiro branco</div><div class="si-price">R$ 5/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Trufas com Frutas</div><div class="si-desc">Morango, damasco, ameixa, uva, abacaxi, cereja</div><div class="si-price">R$ 6/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Copinho de Chocolate com Cereja</div><div class="si-price">R$ 5/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Bombom Negresco</div><div class="si-price">R$ 6/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-doc-item')"><div class="si-name">Trufa Meio Amarga (cacau 50%)</div><div class="si-price">Cento R$ 303</div></div>
         </div>
       </div>
-      <div class="qty-wrap">
+      <div class="step" id="step-doc-pack" style="display:none;">
+        <div class="step-header"><div class="step-num">2</div><div class="step-label" id="doc-pack-label">Escolha o pacote</div></div>
+        <div class="options-grid" id="g-doc-pack"></div>
+      </div>
+      <div class="step" id="step-doc-sab" style="display:none;">
+        <div class="step-header"><div class="step-num">3</div><div class="step-label">Sabores</div><span class="step-hint" id="doc-sab-hint"></span></div>
+        <div class="options-grid wide" id="g-doc-sab"></div>
+      </div>
+      <div class="qty-wrap" id="qty-doc-wrap" style="display:none;">
         <span class="qty-label">Quantidade</span>
         <div class="qty-controls">
-          <button class="qty-btn" onclick="chgQStep('doc',-5,5)">−</button>
+          <button type="button" class="qty-btn" aria-label="Diminuir" onclick="chgQStep('doc',-5,5)">−</button>
           <span class="qty-num" id="q-doc">5</span>
-          <button class="qty-btn" onclick="chgQStep('doc',5,5)">+</button>
+          <button type="button" class="qty-btn" aria-label="Aumentar" onclick="chgQStep('doc',5,5)">+</button>
         </div>
-        <span style="font-size:0.75rem;color:var(--taupe);margin-left:0.5rem;">unidades (de 5 em 5)</span>
+        <span class="qty-hint">unidades (de 5 em 5)</span>
       </div>
       <div class="price-preview" id="price-preview-doces"></div>
       <button class="add-btn" onclick="addDoces()">🍬 Adicionar ao carrinho</button>
@@ -815,7 +846,7 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
         <div class="step-header">
           <div class="step-num">4</div>
           <div class="step-label">Sabor dos docinhos</div>
-          <span class="step-hint" id="kit-doce-hint">escolha 2 sabores</span>
+          <span class="step-hint" id="kit-doce-hint">escolha o kit primeiro</span>
         </div>
         <div class="options-grid wide" id="g-kit-doce">
           <div class="opt-card" onclick="kitDoceSelect(this)"><div class="opt-name">🍫 Brigadeiro</div></div>
@@ -836,22 +867,22 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
       <div class="step">
         <div class="step-header"><div class="step-num">1</div><div class="step-label">Escolha o item</div></div>
         <div class="si-grid wide" id="g-out-item">
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Cupcake Grande + Chantininho</div><div class="si-desc">Mín. 20un · Recheios: brigadeiro, 4 leites, doce de leite</div><div class="si-price">R$ 10,29/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Cupcake Grande + Brigadeiro</div><div class="si-desc">Mín. 20un</div><div class="si-price">R$ 14,52/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Cupcake Pequeno + Chantininho</div><div class="si-desc">Mín. 20un</div><div class="si-price">R$ 7,87/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Cupcake Pequeno + Brigadeiro</div><div class="si-desc">Mín. 20un</div><div class="si-price">R$ 10,89/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pão de Mel Pequeno</div><div class="si-desc">Mín. 10un · Recheios: brigadeiro, beijinho, doce de leite, 4 leites</div><div class="si-price">R$ 7,26/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pão de Mel Grande</div><div class="si-desc">Mín. 10un</div><div class="si-price">R$ 12,10/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pão de Mel Personalizado (P)</div><div class="si-price">R$ 9,68/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pão de Mel Personalizado (G)</div><div class="si-price">R$ 14,52/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pirulito Simples</div><div class="si-desc">Mín. 10un</div><div class="si-price">R$ 10,89/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pirulito com Pasta e Papel de Arroz</div><div class="si-price">R$ 16,94/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pirulito com Sprinkles</div><div class="si-price">R$ 24,20/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Brownie Simples (6x6cm)</div><div class="si-desc">Mín. 10un</div><div class="si-price">R$ 7,26/un</div></div>
-          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Brownie Recheado (6x6cm)</div><div class="si-desc">Recheios: brigadeiro, beijinho, doce de leite, 4 leites</div><div class="si-price">R$ 14,52/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Cupcake Grande + Chantininho</div><div class="si-desc">Mín. 20un · Recheios: brigadeiro, 4 leites, doce de leite</div><div class="si-price">R$ 11/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Cupcake Grande + Brigadeiro</div><div class="si-desc">Mín. 20un</div><div class="si-price">R$ 15/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Cupcake Pequeno + Chantininho</div><div class="si-desc">Mín. 20un</div><div class="si-price">R$ 8/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Cupcake Pequeno + Brigadeiro</div><div class="si-desc">Mín. 20un</div><div class="si-price">R$ 11/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pão de Mel Pequeno</div><div class="si-desc">Mín. 10un · Recheios: brigadeiro, beijinho, doce de leite, 4 leites</div><div class="si-price">R$ 8/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pão de Mel Grande</div><div class="si-desc">Mín. 10un</div><div class="si-price">R$ 13/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pão de Mel Personalizado (P)</div><div class="si-price">R$ 10/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pão de Mel Personalizado (G)</div><div class="si-price">R$ 15/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pirulito Simples</div><div class="si-desc">Mín. 10un</div><div class="si-price">R$ 11/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pirulito com Pasta e Papel de Arroz</div><div class="si-price">R$ 17/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Pirulito com Sprinkles</div><div class="si-price">R$ 25/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Brownie Simples (6x6cm)</div><div class="si-desc">Mín. 10un</div><div class="si-price">R$ 8/un</div></div>
+          <div class="si-card" onclick="ssel(this,'g-out-item')"><div class="si-name">Brownie Recheado (6x6cm)</div><div class="si-desc">Recheios: brigadeiro, beijinho, doce de leite, 4 leites</div><div class="si-price">R$ 15/un</div></div>
         </div>
       </div>
-      <div class="qty-wrap"><span class="qty-label">Quantidade</span><div class="qty-controls"><button class="qty-btn" onclick="chgQ('out',-1)">−</button><span class="qty-num" id="q-out">1</span><button class="qty-btn" onclick="chgQ('out',1)">+</button></div></div>
+      <div class="qty-wrap"><span class="qty-label">Quantidade</span><div class="qty-controls"><button type="button" class="qty-btn" aria-label="Diminuir" onclick="chgQ('out',-1)">−</button><span class="qty-num" id="q-out">1</span><button type="button" class="qty-btn" aria-label="Aumentar" onclick="chgQ('out',1)">+</button></div><span class="qty-hint" id="q-out-hint">escolha um item para ver o mínimo</span></div>
       <div class="price-preview" id="price-preview-outros"></div>
       <button class="add-btn" onclick="addCupcakes()">🧁 Adicionar ao carrinho</button>
       <a href="https://wa.me/5565992094491?text=Ol%C3%A1%2C+Lais%21+Estou+vendo+o+card%C3%A1pio+e+tenho+uma+d%C3%BAvida.+Pode+me+ajudar%3F" target="_blank" class="doubt-mini">Tenho uma dúvida sobre este item 💬</a>
@@ -876,6 +907,19 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
           <div class="si-card" onclick="ssel(this,'g-sal-item')"><div class="si-name">Torta Assada — Carne moída</div><div class="si-price">R$ 97/kg</div></div>
         </div>
       </div>
+      <div class="step" id="step-sal-opt" style="display:none;">
+        <div class="step-header"><div class="step-num">2</div><div class="step-label" id="sal-opt-label">Escolha o tamanho</div></div>
+        <div class="options-grid" id="g-sal-opt"></div>
+      </div>
+      <div class="qty-wrap" id="qty-sal-wrap" style="display:none;">
+        <span class="qty-label" id="q-sal-label">Quantidade</span>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn" aria-label="Diminuir" onclick="chgQ('sal',-1)">−</button>
+          <span class="qty-num" id="q-sal">1</span>
+          <button type="button" class="qty-btn" aria-label="Aumentar" onclick="chgQ('sal',1)">+</button>
+        </div>
+        <span class="qty-hint" id="q-sal-unit"></span>
+      </div>
       <div class="price-preview" id="price-preview-sal"></div>
       <button class="add-btn" onclick="addSalgado()">🥐 Adicionar ao carrinho</button>
       <a href="https://wa.me/5565992094491?text=Ol%C3%A1%2C+Lais%21+Estou+vendo+o+card%C3%A1pio+e+tenho+uma+d%C3%BAvida.+Pode+me+ajudar%3F" target="_blank" class="doubt-mini">Tenho uma dúvida sobre este item 💬</a>
@@ -894,14 +938,14 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
   </div>
   <div class="cart-footer" id="cart-footer" style="display:none">
           <div id="cart-summary" style="display:none;"></div>
-        <label class="obs-label" style="margin-top:1rem;">Observacoes / data do evento</label>
-        <textarea class="cart-obs" id="cart-obs" placeholder="Ex: Aniversario no dia 15/06, escrever Feliz Aniversario Ana..."></textarea>
+        <label class="obs-label" style="margin-top:1rem;" for="cart-obs">Observações / data do evento</label>
+        <textarea class="cart-obs" id="cart-obs" oninput="saveCart()" placeholder="Ex: Aniversário no dia 15/06, escrever Feliz Aniversário Ana..."></textarea>
         <div class="cart-actions">
           <button class="btn-wa" onclick="sendWA()">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             Enviar pedido pelo WhatsApp
           </button>
-          <button class="btn-clear" onclick="clearCart()">🗑 Limpar carrinho</button>
+          <button type="button" class="btn-clear" onclick="clearCart()">🗑 Limpar carrinho</button>
         </div>
         <div class="cart-wa-doubt">
           <span>Dúvida sobre algum item?</span>
@@ -909,7 +953,8 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
         </div>
       </div>
 
-      <div class="toast" id="toast"></div>
+      <button type="button" class="cart-bar" id="cart-bar" onclick="scrollToCart()" aria-label="Ver carrinho"><span class="cb-left"><span id="cb-count">0 itens</span><span id="cb-total" class="cb-total"></span></span><span class="cb-cta">Ver carrinho ›</span></button>
+<div class="toast" role="status" aria-live="polite" id="toast"></div>
 
 
 </div><!-- /wrap -->
@@ -917,6 +962,296 @@ td:not(:first-child){text-align:center;color:var(--rose-dark);font-weight:500}
 <script>
 var cart = [];
 var qtys = { doc: 5, out: 1 };
+
+// ============================================================
+// FASE 1 — carrinho confiável, mínimos, pacotes e adicionais
+// ============================================================
+var CART_KEY = 'ls_cart_v1';
+function fmtQ(n) { return Number.isInteger(n) ? String(n) : String(n).replace('.', ','); }
+function parseMoney(s) {
+  if (!s) return NaN;
+  var m = String(s).match(/R\$\s*([\d.]*\d(?:,\d+)?)/);
+  if (!m) return NaN;
+  return parseFloat(m[1].replace(/\./g, '').replace(',', '.'));
+}
+function cartTotal() {
+  var total = 0, approx = false, missing = 0;
+  cart.forEach(function(item) {
+    var p = parseDetail(item.detail);
+    var v = (item.val != null) ? item.val : parseMoney(p.price);
+    if (isNaN(v) || v == null) { missing++; return; }
+    total += v;
+    if (item.approx || (p.price && /\+\s*$/.test(p.price))) approx = true;
+  });
+  return { total: total, approx: approx, missing: missing };
+}
+function saveCart() {
+  try {
+    var o = document.getElementById('cart-obs');
+    localStorage.setItem(CART_KEY, JSON.stringify({ cart: cart, obs: o ? o.value : '' }));
+  } catch(e) {}
+}
+function loadCart() {
+  try {
+    var raw = localStorage.getItem(CART_KEY);
+    if (!raw) return;
+    var d = JSON.parse(raw);
+    if (d && Array.isArray(d.cart)) cart = d.cart.filter(function(i) { return i && i.name && typeof i.detail === 'string'; });
+    var o = document.getElementById('cart-obs'); if (o && d && d.obs) o.value = d.obs;
+  } catch(e) {}
+}
+function editDetail(item) {
+  var e = item.edit;
+  var val = Math.round(e.unit * e.q * 100) / 100;
+  item.val = val;
+  item.detail = e.base + ' | Qtd: ' + fmtQ(e.q) + ' ' + e.lbl + ' × ' + fmt(e.unit) + ' | Estimativa: ' + fmt(val);
+}
+function changeItemQty(i, dir) {
+  var it = cart[i]; if (!it || !it.edit) return;
+  var e = it.edit, next = Math.round((e.q + dir * e.step) * 100) / 100;
+  if (next < e.min) { showToast('Mínimo de ' + fmtQ(e.min) + ' ' + e.lbl + ' para este item'); return; }
+  e.q = next; editDetail(it); updateCart();
+}
+function scrollToCart() { document.getElementById('cart-panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+var cartPanelVisible = false;
+function updateCartBarVisibility() {
+  var bar = document.getElementById('cart-bar'); if (!bar) return;
+  var show = cart.length > 0 && !cartPanelVisible;
+  bar.classList.toggle('show', show);
+  document.body.classList.toggle('has-cartbar', show);
+}
+function initCartBar() {
+  var panel = document.getElementById('cart-panel');
+  if (!panel || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es) { cartPanelVisible = es[0].isIntersecting; updateCartBarVisibility(); }, { threshold: 0.15 }).observe(panel);
+}
+
+// ---- Cupcakes e itens por unidade ----
+function unitPriceOut(name) {
+  var u = null;
+  [P_CUPCAKE, P_PAODEMEL, P_PIRULITO, P_BROWNIE].forEach(function(t) { if (u === null) for (var k in t) { if (name.indexOf(k) >= 0) { u = t[k]; break; } } });
+  return u;
+}
+function minOut(name) { return /Cupcake/i.test(name || '') ? 20 : 10; }
+function outMin() { var v = getV('g-out-item'); return v ? minOut(v) : 1; }
+function onOutItem() {
+  var v = getV('g-out-item'); if (!v) return;
+  qtys['out'] = minOut(v);
+  document.getElementById('q-out').innerText = qtys['out'];
+  var h = document.getElementById('q-out-hint'); if (h) h.textContent = 'mínimo de ' + minOut(v) + ' unidades';
+}
+function addCupcakes() {
+  var v = getV('g-out-item'), qty = qtys['out'] || 1;
+  if (!v) { showToast('Escolha um item!'); return; }
+  var min = minOut(v);
+  if (qty < min) { showToast('Mínimo de ' + min + ' unidades para este item'); return; }
+  var unit = unitPriceOut(v);
+  var it = { name: 'Cupcakes e Mais', detail: v };
+  if (unit) { it.edit = { unit: unit, q: qty, min: min, step: 1, lbl: 'un', base: v }; editDetail(it); }
+  else it.detail = v + ' | Qtd: ' + qty + ' un';
+  cart.push(it);
+  document.querySelectorAll('#g-out-item .selected').forEach(function(e) { e.classList.remove('selected'); });
+  qtys['out'] = 1; document.getElementById('q-out').innerText = '1';
+  var h = document.getElementById('q-out-hint'); if (h) h.textContent = 'escolha um item para ver o mínimo';
+  var pp = document.getElementById('price-preview-outros'); if (pp) pp.style.display = 'none';
+  updateCart(); showToast('Adicionado ao carrinho!');
+  document.getElementById('cart-panel').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+function updatePreviewOutros() {
+  var p = document.getElementById('price-preview-outros');
+  if (!p) return;
+  var item = getV('g-out-item'), qty = qtys['out'] || 1;
+  if (!item) { p.style.display = 'none'; return; }
+  p.style.display = 'block';
+  var unit = unitPriceOut(item), rows = [];
+  if (unit) {
+    rows.push([item, fmt(unit) + '/un']);
+    rows.push(['Quantidade', qty + ' unid']);
+    rows.push(['Subtotal estimado', fmt(Math.round(unit * qty * 100) / 100)]);
+  } else rows.push([item, 'consulte valor']);
+  p.innerHTML = buildPreviewHTML(rows, null, 'Valor final confirmado pela Lais no WhatsApp');
+}
+
+// ---- Salgados ----
+var P_SAL_OPC = {
+  'Torta de Frango Fria': { tipo: 'kg', label: 'Escolha a versão', opts: { 'Sem geleia': 133, 'Com geleia de morango': 156 } },
+  'Quiche — Frango c/ catupiry': { tipo: 'tam', opts: { '600g': 97, '1,1kg': 182 } },
+  'Quiche — Alho poró c/ queijo': { tipo: 'tam', opts: { '600g': 97, '1,1kg': 182 } },
+  'Quiche — Bacon e calabresa': { tipo: 'tam', opts: { '600g': 97, '1,1kg': 182 } },
+  'Quiche — Carne seca c/ banana': { tipo: 'tam', opts: { '600g': 97, '1,1kg': 182 } },
+  'Quiche — Bacon c/ abacaxi': { tipo: 'tam', opts: { '600g': 97, '1,1kg': 182 } },
+  'Quiche de Camarão': { tipo: 'tam', opts: { '600g': 121, '1,1kg': 241 } },
+  'Torta Assada — Frango': { tipo: 'kg', fixed: 97 },
+  'Torta Assada — Carne moída': { tipo: 'kg', fixed: 97 }
+};
+function salCfg() { var n = getV('g-sal-item'); return n ? P_SAL_OPC[n] : null; }
+function salUnit() {
+  var cfg = salCfg(); if (!cfg) return null;
+  if (cfg.fixed) return cfg.fixed;
+  var o = getV('g-sal-opt'); return o && cfg.opts[o] ? cfg.opts[o] : null;
+}
+function onSalItem() {
+  var cfg = salCfg(), step = document.getElementById('step-sal-opt'), g = document.getElementById('g-sal-opt');
+  var qw = document.getElementById('qty-sal-wrap');
+  qtys['sal'] = 1; document.getElementById('q-sal').innerText = '1';
+  if (!cfg) { step.style.display = 'none'; qw.style.display = 'none'; return; }
+  qw.style.display = 'flex';
+  document.getElementById('q-sal-unit').textContent = cfg.tipo === 'kg' ? 'kg (de 1 em 1)' : 'unidade(s)';
+  document.getElementById('q-sal-label').textContent = cfg.tipo === 'kg' ? 'Peso' : 'Quantidade';
+  if (cfg.fixed) { step.style.display = 'none'; g.innerHTML = ''; return; }
+  step.style.display = 'block';
+  document.getElementById('sal-opt-label').textContent = cfg.label || 'Escolha o tamanho';
+  g.innerHTML = Object.keys(cfg.opts).map(function(k) {
+    return '<div class="opt-card" role="button" tabindex="0" onclick="sel(this,\'g-sal-opt\')"><div class="opt-name">' + k + '</div><div class="opt-price">' + fmt(cfg.opts[k]) + (cfg.tipo === 'kg' ? '/kg' : '') + '</div></div>';
+  }).join('');
+}
+function updatePreviewSalgado() {
+  var p = document.getElementById('price-preview-sal');
+  if (!p) return;
+  var item = getV('g-sal-item'), cfg = salCfg();
+  if (!item) { p.style.display = 'none'; return; }
+  p.style.display = 'block';
+  var rows = [], unit = salUnit(), qty = qtys['sal'] || 1, o = getV('g-sal-opt');
+  rows.push([item + (o ? ' — ' + o : ''), unit ? fmt(unit) + (cfg.tipo === 'kg' ? '/kg' : '') : 'escolha acima']);
+  if (unit) {
+    rows.push(['Quantidade', fmtQ(qty) + (cfg.tipo === 'kg' ? ' kg' : ' un')]);
+    rows.push(['Subtotal estimado', fmt(Math.round(unit * qty * 100) / 100)]);
+  }
+  p.innerHTML = buildPreviewHTML(rows, null, 'Valor final confirmado pela Lais no WhatsApp');
+}
+function addSalgado() {
+  var item = getV('g-sal-item'), cfg = salCfg();
+  if (!item) { showToast('Escolha o item!'); return; }
+  var unit = salUnit();
+  if (!unit) { showToast(cfg && cfg.tipo === 'kg' ? 'Escolha a versão!' : 'Escolha o tamanho!'); return; }
+  var o = getV('g-sal-opt');
+  var base = item + (o ? ' | ' + (cfg.tipo === 'kg' ? 'Versão: ' : 'Tamanho: ') + o : '');
+  var it = { name: 'Salgado', detail: base, edit: { unit: unit, q: qtys['sal'] || 1, min: 1, step: 1, lbl: cfg.tipo === 'kg' ? 'kg' : 'un', base: base } };
+  editDetail(it); cart.push(it);
+  document.querySelectorAll('#g-sal-item .selected').forEach(function(e) { e.classList.remove('selected'); });
+  onSalItem();
+  var pp = document.getElementById('price-preview-sal'); if (pp) pp.style.display = 'none';
+  updateCart(); showToast('Adicionado ao carrinho!');
+  document.getElementById('cart-panel').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+// ---- Doces e trufas ----
+var DOCE_PACK = {
+  'Docinhos Tradicionais': { unit: 'unidades', tiers: { 25: 55, 50: 110, 100: 209 }, sab: ['Brigadeiro','Beijinho','Bicho de pé','Limão','Maracujá','Dois amores','Churros','Prestígio','Ninho'] },
+  'Docinhos Especiais': { unit: 'unidades', tiers: { 25: 83, 50: 132, 100: 242 }, sab: ['Surpresa de uva','Oreo','Pistache','Cajuzinho','Romeu e Julieta','Ninho com Nutella','Olho de sogra','Banoffee'] },
+  'Caixa Degustação': { unit: 'doces', tiers: { 15: 61, 20: 77, 25: 110 }, sab: null },
+  'Trufa Meio Amarga (cacau 50%)': { unit: 'unidades', label: 'cento', tiers: { 100: 303 }, sab: null }
+};
+var DOCE_UN = { 'Trufas de Chocolate': 5, 'Trufas com Frutas': 6, 'Copinho de Chocolate com Cereja': 5, 'Bombom Negresco': 6 };
+// limite de sabores por pacote (sugestão — confirmar com a Lais)
+var DOCE_MAX_SAB = { 25: 2, 50: 3, 100: 4 };
+function docMax(n) { return DOCE_MAX_SAB[n] || 3; }
+function onDocItem() {
+  var item = getV('g-doc-item'), cfg = DOCE_PACK[item];
+  var sp = document.getElementById('step-doc-pack'), ss = document.getElementById('step-doc-sab'), qw = document.getElementById('qty-doc-wrap');
+  sp.style.display = 'none'; ss.style.display = 'none'; qw.style.display = 'none';
+  document.getElementById('g-doc-sab').innerHTML = '';
+  if (cfg) {
+    var g = document.getElementById('g-doc-pack');
+    var ks = Object.keys(cfg.tiers);
+    g.innerHTML = ks.map(function(k) {
+      return '<div class="opt-card" role="button" tabindex="0" data-n="' + k + '" onclick="docPackSelect(this)"><div class="opt-name">' + (cfg.label ? 'Cento (' + k + ' un)' : k + ' ' + cfg.unit) + '</div><div class="opt-price">' + fmt(cfg.tiers[k]) + '</div></div>';
+    }).join('');
+    document.getElementById('doc-pack-label').textContent = cfg.label ? 'Pacote' : 'Escolha o pacote';
+    sp.style.display = 'block';
+    docPackSelect(g.firstChild);
+  } else if (DOCE_UN[item]) {
+    qtys['doc'] = 5; document.getElementById('q-doc').innerText = '5';
+    qw.style.display = 'flex';
+  }
+}
+function docPackSelect(el) {
+  document.querySelectorAll('#g-doc-pack .opt-card').forEach(function(c) { c.classList.remove('selected'); });
+  el.classList.add('selected');
+  var item = getV('g-doc-item'), cfg = DOCE_PACK[item], n = parseInt(el.getAttribute('data-n'), 10);
+  var ss = document.getElementById('step-doc-sab'), g = document.getElementById('g-doc-sab');
+  if (cfg && cfg.sab) {
+    var prev = getMulti('g-doc-sab');
+    g.innerHTML = cfg.sab.map(function(s) {
+      return '<div class="opt-card' + (prev.indexOf(s) >= 0 ? ' selected' : '') + '" role="button" tabindex="0" onclick="docSabSelect(this)"><div class="opt-name">' + s + '</div></div>';
+    }).join('');
+    var max = docMax(n), sel2 = Array.prototype.slice.call(g.querySelectorAll('.selected'));
+    while (sel2.length > max) sel2.shift().classList.remove('selected');
+    document.getElementById('doc-sab-hint').textContent = 'escolha até ' + max + ' sabores';
+    ss.style.display = 'block';
+  } else { ss.style.display = 'none'; g.innerHTML = ''; }
+  updatePreviewDoces();
+}
+function docSabSelect(el) {
+  var pk = document.querySelector('#g-doc-pack .selected'); if (!pk) return;
+  var max = docMax(parseInt(pk.getAttribute('data-n'), 10));
+  if (el.classList.contains('selected')) { el.classList.remove('selected'); updatePreviewDoces(); return; }
+  var sel2 = document.querySelectorAll('#g-doc-sab .selected');
+  if (sel2.length >= max) { showToast('Máximo de ' + max + ' sabores neste pacote'); return; }
+  el.classList.add('selected'); updatePreviewDoces();
+}
+function updatePreviewDoces() {
+  var p = document.getElementById('price-preview-doces');
+  if (!p) return;
+  var item = getV('g-doc-item');
+  if (!item) { p.style.display = 'none'; return; }
+  p.style.display = 'block';
+  var rows = [], total = null, cfg = DOCE_PACK[item];
+  if (cfg) {
+    var pk = document.querySelector('#g-doc-pack .selected');
+    if (pk) {
+      var n = pk.getAttribute('data-n');
+      rows.push([item + ' — ' + (cfg.label ? 'cento' : n + ' ' + cfg.unit), fmt(cfg.tiers[n])]);
+      var s = getMulti('g-doc-sab'); if (s.length) rows.push(['Sabores', s.join(' + ')]);
+      total = fmt(cfg.tiers[n]);
+    }
+  } else if (DOCE_UN[item]) {
+    var q = qtys['doc'] || 5;
+    rows.push([item, fmt(DOCE_UN[item]) + '/un']);
+    rows.push(['Quantidade', q + ' unid (de 5 em 5)']);
+    rows.push(['Subtotal estimado', fmt(Math.round(DOCE_UN[item] * q * 100) / 100)]);
+  } else rows.push([item, 'consulte valor']);
+  p.innerHTML = buildPreviewHTML(rows, total, 'Valor final confirmado pela Lais no WhatsApp');
+}
+function addDoces() {
+  var item = getV('g-doc-item');
+  if (!item) { showToast('Escolha um item!'); return; }
+  var cfg = DOCE_PACK[item], it;
+  if (cfg) {
+    var pk = document.querySelector('#g-doc-pack .selected'); if (!pk) { showToast('Escolha o pacote!'); return; }
+    var n = pk.getAttribute('data-n'), sab = getMulti('g-doc-sab');
+    if (cfg.sab && !sab.length) { showToast('Escolha pelo menos 1 sabor!'); return; }
+    var val = cfg.tiers[n];
+    it = { name: 'Doces e Trufas', val: val, detail: item + ' | Pacote: ' + (cfg.label ? 'cento' : n + ' ' + cfg.unit) + (sab.length ? ' | Sabores: ' + sab.join(' + ') : '') + ' | Estimativa: ' + fmt(val) };
+  } else if (DOCE_UN[item]) {
+    it = { name: 'Doces e Trufas', detail: item, edit: { unit: DOCE_UN[item], q: qtys['doc'] || 5, min: 5, step: 5, lbl: 'un', base: item } };
+    editDetail(it);
+  } else { it = { name: 'Doces e Trufas', detail: item }; }
+  cart.push(it);
+  document.querySelectorAll('#g-doc-item .selected').forEach(function(e) { e.classList.remove('selected'); });
+  onDocItem();
+  var pp = document.getElementById('price-preview-doces'); if (pp) pp.style.display = 'none';
+  updateCart(); showToast('Adicionado ao carrinho!');
+  document.getElementById('cart-panel').scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+// ---- Recheios Especial/Premium: adicional visível ----
+function updateRecheioExtras() {
+  var key = getTamKey(getV('g-dec-tam'));
+  var note = document.getElementById('rec-extra-note');
+  document.querySelectorAll('#g-dec-rec .opt-card').forEach(function(card) {
+    var old = card.querySelector('.opt-extra'); if (old) old.remove();
+    var name = (card.querySelector('.opt-name') || {}).innerText;
+    var tipo = RECHEIO_TIPO[name];
+    if (!tipo || tipo === 'trad' || !key) return;
+    var base = P_TRAD[key], alvo = tipo === 'esp' ? P_ESP[key] : P_PREM[key];
+    var d = document.createElement('div'); d.className = 'opt-extra';
+    d.textContent = (alvo == null || base == null) ? 'indisponível neste tamanho' : '+ ' + fmt(alvo - base);
+    card.appendChild(d);
+  });
+  if (note) note.textContent = key ? 'O valor “+ R$” mostra quanto o recheio Especial ou Premium soma ao bolo no tamanho escolhido.' : 'Recheios Especial e Premium têm adicional: escolha o tamanho acima para ver o valor.';
+}
+
 
 // ============================================================
 // TABELAS DE PRECOS
@@ -967,11 +1302,11 @@ var P_DOCES = {
   'Docinhos Tradicionais': {25:55, 50:110, 100:209},
   'Docinhos Especiais':    {25:83, 50:132, 100:242},
   'Caixa Degustação': {15:61, 20:77, 25:110},
-  'Trufas de Chocolate': 'R$ 4,84/unid',
-  'Trufas com Frutas': 'R$ 5,83/unid',
-  'Copinho de Chocolate com Cereja': 'R$ 4,84/unid',
-  'Bombom Negresco': 'R$ 5,50/unid',
-  'Trufa Meio Amarga (cacau 50%)': 'Cento R$ 302,50'
+  'Trufas de Chocolate': 'R$ 5/unid',
+  'Trufas com Frutas': 'R$ 6/unid',
+  'Copinho de Chocolate com Cereja': 'R$ 5/unid',
+  'Bombom Negresco': 'R$ 6/unid',
+  'Trufa Meio Amarga (cacau 50%)': 'Cento R$ 303'
 };
 
 // Sobremesas - por tipo e tamanho
@@ -989,31 +1324,31 @@ var P_KIT = { P:209, M:409, G:609 };
 
 // Cupcakes
 var P_CUPCAKE = {
-  'Cupcake Grande + Chantininho': 10.29,
-  'Cupcake Grande + Brigadeiro': 14.52,
-  'Cupcake Pequeno + Chantininho': 7.87,
-  'Cupcake Pequeno + Brigadeiro': 10.89
+  'Cupcake Grande + Chantininho': 11,
+  'Cupcake Grande + Brigadeiro': 15,
+  'Cupcake Pequeno + Chantininho': 8,
+  'Cupcake Pequeno + Brigadeiro': 11
 };
 
 // Pao de mel
 var P_PAODEMEL = {
-  'Pão de Mel Pequeno': 7.26,
-  'Pão de Mel Grande': 12.10,
-  'Pão de Mel Personalizado (P)': 9.68,
-  'Pão de Mel Personalizado (G)': 14.52
+  'Pão de Mel Pequeno': 8,
+  'Pão de Mel Grande': 13,
+  'Pão de Mel Personalizado (P)': 10,
+  'Pão de Mel Personalizado (G)': 15
 };
 
 // Pirulitos
 var P_PIRULITO = {
-  'Pirulito Simples': 10.89,
-  'Pirulito com Pasta e Papel de Arroz': 16.94,
-  'Pirulito com Sprinkles': 24.20
+  'Pirulito Simples': 11,
+  'Pirulito com Pasta e Papel de Arroz': 17,
+  'Pirulito com Sprinkles': 25
 };
 
 // Brownies
 var P_BROWNIE = {
-  'Brownie Simples (6x6cm)': 7.26,
-  'Brownie Recheado (6x6cm)': 14.52
+  'Brownie Simples (6x6cm)': 8,
+  'Brownie Recheado (6x6cm)': 15
 };
 
 // Salgados
@@ -1118,14 +1453,16 @@ function updatePreview() {
   var tamKey = getTamKey(tam);
   var tier = getTier(recs);
   var tierLabel = {'trad':'Tradicional','esp':'Especial','prem':'Premium'}[tier];
-  var base = null;
+  var base = null, baseTrad = null;
   if (tamKey) {
+    baseTrad = P_TRAD[tamKey];
     base = tier === 'trad' ? P_TRAD[tamKey] : tier === 'esp' ? P_ESP[tamKey] : P_PREM[tamKey];
   }
   var cobExtra = getCobExtra(cob);
   var rows = [];
   if (tam && base !== null && base !== undefined) {
-    rows.push([tam + ' + Recheio ' + tierLabel, fmt(base)]);
+    rows.push([tam + ' (recheio Tradicional)', fmt(baseTrad)]);
+    if (tier !== 'trad') rows.push(['Recheio ' + tierLabel + ' (adicional)', '+ ' + fmt(base - baseTrad)]);
   } else if (tam && tamKey === 'PP' && tier === 'prem') {
     rows.push(['Recheio Premium nao disponivel no Bento', '-']);
     preview.innerHTML = buildPreviewHTML(rows, null, null);
@@ -1189,35 +1526,7 @@ function updatePreviewVulcao() {
   p.innerHTML = buildPreviewHTML(rows, total, 'Valor final confirmado pela Lais no WhatsApp');
 }
 
-function updatePreviewDoces() {
-  var p = document.getElementById('price-preview-doces');
-  if (!p) return;
-  var item = getV('g-doc-item'), qty = qtys['doc'] || 5;
-  if (!item) { p.style.display = 'none'; return; }
-  p.style.display = 'block';
-  var rows = [], total = null;
-  var key = findKey(P_DOCES, item);
-  if (key) {
-    var v = P_DOCES[key];
-    if (typeof v === 'string') {
-      rows.push([item, v]);
-    } else {
-      var tiers = Object.keys(v).map(Number).sort(function(a,b){return a-b;});
-      rows.push(['Tabela de precos:', '']);
-      tiers.forEach(function(t) { rows.push(['  ' + t + ' unid', fmt(v[t])]); });
-      rows.push(['Quantidade selecionada', qty + ' unid']);
-      // Best tier estimate
-      var bestTier = tiers[0];
-      for (var i = 0; i < tiers.length; i++) { if (qty >= tiers[i]) bestTier = tiers[i]; }
-      var valorBase = v[bestTier];
-      var valorEstimado = (qty > bestTier) ? Math.round((valorBase / bestTier) * qty) : valorBase;
-      total = fmt(valorEstimado);
-    }
-  } else {
-    rows.push([item, 'consulte valor']);
-  }
-  p.innerHTML = buildPreviewHTML(rows, total, 'Valor final confirmado pela Lais no WhatsApp');
-}
+
 
 function updatePreviewSobremesa() {
   var p = document.getElementById('price-preview-sob');
@@ -1255,11 +1564,10 @@ function updatePreviewSobremesa() {
 function updatePreviewKit() {
   var p = document.getElementById('price-preview-kit');
   if (!p) return;
-  var kit = getV('g-kit-tam'), recs = getMulti('g-kit-rec');
+  var kit = getV('g-kit-tam');
   if (!kit) { p.style.display = 'none'; return; }
   p.style.display = 'block';
-  var rows = [], total = null;
-  var tamKey = null;
+  var rows = [], total = null, tamKey = null;
   if (kit.indexOf('Kit EX') >= 0) tamKey = 'EX';
   else if (kit.indexOf('Kit GG') >= 0) tamKey = 'GG';
   else if (kit.indexOf('Kit G') >= 0) tamKey = 'G';
@@ -1268,6 +1576,8 @@ function updatePreviewKit() {
   if (tamKey && P_KIT[tamKey]) {
     rows.push([kit, fmt(P_KIT[tamKey])]);
     rows.push(['Inclui bolo decorado + docinhos', '']);
+    var d = getMulti('g-kit-doce');
+    if (d.length) rows.push(['Docinhos', d.map(function(n) { return n.replace(/^[^A-Za-zÀ-ÿ]+/, ''); }).join(' + ')]);
     total = fmt(P_KIT[tamKey]);
   } else {
     rows.push([kit, 'consulte valor']);
@@ -1275,46 +1585,9 @@ function updatePreviewKit() {
   p.innerHTML = buildPreviewHTML(rows, total, 'Valor final confirmado pela Lais no WhatsApp');
 }
 
-function updatePreviewOutros() {
-  var p = document.getElementById('price-preview-outros');
-  if (!p) return;
-  var item = getV('g-out-item'), qty = qtys['out'] || 1;
-  if (!item) { p.style.display = 'none'; return; }
-  p.style.display = 'block';
-  var rows = [], total = null;
-  var unitPrice = null;
-  for (var k in P_CUPCAKE) { if (item.indexOf(k) >= 0) { unitPrice = P_CUPCAKE[k]; break; } }
-  if (!unitPrice) for (var k in P_PAODEMEL) { if (item.indexOf(k) >= 0) { unitPrice = P_PAODEMEL[k]; break; } }
-  if (!unitPrice) for (var k in P_PIRULITO) { if (item.indexOf(k) >= 0) { unitPrice = P_PIRULITO[k]; break; } }
-  if (!unitPrice) for (var k in P_BROWNIE) { if (item.indexOf(k) >= 0) { unitPrice = P_BROWNIE[k]; break; } }
-  if (unitPrice) {
-    rows.push([item, fmt(unitPrice) + '/un']);
-    rows.push(['Quantidade', qty + ' unid']);
-    total = fmt(unitPrice * qty);
-    rows.push(['Subtotal estimado', total]);
-    total = null; // already in rows
-  } else {
-    rows.push([item, 'consulte valor']);
-  }
-  p.innerHTML = buildPreviewHTML(rows, null, 'Valor final confirmado pela Lais no WhatsApp');
-}
 
-function updatePreviewSalgado() {
-  var p = document.getElementById('price-preview-sal');
-  if (!p) return;
-  var item = getV('g-sal-item');
-  if (!item) { p.style.display = 'none'; return; }
-  p.style.display = 'block';
-  var rows = [];
-  var price = P_SALGADO[item] || null;
-  if (!price) {
-    // Try findKey as fallback
-    var key = findKey(P_SALGADO, item);
-    if (key) price = P_SALGADO[key];
-  }
-  rows.push([item, price || 'consulte valor']);
-  p.innerHTML = buildPreviewHTML(rows, null, 'Valor final confirmado pela Lais no WhatsApp');
-}
+
+
 
 // ============================================================
 // SELECT HANDLERS
@@ -1346,6 +1619,7 @@ function sel(el, gid) {
       var sels = document.querySelectorAll('#g-dec-rec .selected');
       if (sels.length > 1) sels[1].classList.remove('selected');
     }
+    updateRecheioExtras();
     updatePreview();
   } else if (gid === 'g-dec-cob') {
     updatePreview();
@@ -1355,6 +1629,8 @@ function sel(el, gid) {
     updatePreviewVulcao();
   } else if (gid === 'g-sob-tam') {
     updatePreviewSobremesa();
+  } else if (gid === 'g-sal-opt') {
+    updatePreviewSalgado();
   }
 }
 
@@ -1379,12 +1655,12 @@ function multi(el, gid, maxNormal) {
 function ssel(el, gid) {
   document.querySelectorAll('#' + gid + ' .si-card').forEach(function(c) { c.classList.remove('selected'); });
   el.classList.add('selected');
-  if (gid === 'g-doc-item') updatePreviewDoces();
+  if (gid === 'g-doc-item') { onDocItem(); updatePreviewDoces(); }
   else if (gid === 'g-vul-cob') updatePreviewVulcao();
   else if (gid === 'g-sob-item') updatePreviewSobremesa();
   else if (gid === 'g-kit-tam') updatePreviewKit();
-  else if (gid === 'g-out-item') updatePreviewOutros();
-  else if (gid === 'g-sal-item') updatePreviewSalgado();
+  else if (gid === 'g-out-item') { onOutItem(); updatePreviewOutros(); }
+  else if (gid === 'g-sal-item') { onSalItem(); updatePreviewSalgado(); }
 }
 
 function getV(gid) {
@@ -1398,15 +1674,18 @@ function getMulti(gid) {
 }
 
 function chgQ(k, d) {
-  qtys[k] = Math.max(1, (qtys[k] || 1) + d);
+  var min = (k === 'out') ? outMin() : 1;
+  var next = (qtys[k] || min) + d;
+  if (next < min) { if (k === 'out') showToast('Mínimo de ' + min + ' unidades para este item'); next = min; }
+  qtys[k] = next;
   document.getElementById('q-' + k).innerText = qtys[k];
   if (k === 'doc') updatePreviewDoces();
   if (k === 'out') updatePreviewOutros();
+  if (k === 'sal') updatePreviewSalgado();
 }
 
 function chgQStep(k, step, min) {
-  var current = qtys[k] || min;
-  var next = current + step;
+  var next = (qtys[k] || min) + step;
   if (next < min) next = min;
   qtys[k] = next;
   document.getElementById('q-' + k).innerText = qtys[k];
@@ -1431,7 +1710,7 @@ function addBolo() {
   var precoBase = (base !== null && base !== undefined) ? base + cobExtra : null;
   var precoStr = precoBase !== null ? ' | Estimativa: ' + fmt(precoBase) + (isPersonalizado ? '+' : '') : '';
   var disclaimer = isPersonalizado ? ' | ⚠️ O valor da cobertura poderá variar de acordo com a personalização escolhida' : '';
-  cart.push({ name: 'Bolo Decorado', detail: 'Massa: ' + m + ' | Tamanho: ' + t + ' | Recheio: ' + recs.join(' + ') + ' | Cobertura: ' + c + precoStr + disclaimer });
+  cart.push({ name: 'Bolo Decorado', val: precoBase, approx: isPersonalizado, detail: 'Massa: ' + m + ' | Tamanho: ' + t + ' | Recheio: ' + recs.join(' + ') + ' | Cobertura: ' + c + precoStr + disclaimer });
   ['g-dec-mas','g-dec-tam','g-dec-rec','g-dec-cob'].forEach(function(g) {
     document.querySelectorAll('#' + g + ' .selected').forEach(function(e) { e.classList.remove('selected'); });
   });
@@ -1482,34 +1761,7 @@ function addVulcao() {
   var pp = document.getElementById('price-preview-vulcao'); if (pp) pp.style.display = 'none';
 }
 
-function addDoces() {
-  var v = getV('g-doc-item'), qty = qtys['doc'] || 5;
-  if (!v) { showToast('Escolha um item!'); return; }
-  var key = findKey(P_DOCES, v), precoStr = '', estimativa = '';
-  if (key) {
-    var pv = P_DOCES[key];
-    if (typeof pv === 'string') {
-      precoStr = ' | Preco: ' + pv;
-    } else {
-      // Table pricing - find best quantity tier
-      var tiers = Object.keys(pv).map(Number).sort(function(a,b){return a-b;});
-      var bestTier = tiers[0];
-      for (var i = 0; i < tiers.length; i++) {
-        if (qty >= tiers[i]) bestTier = tiers[i];
-      }
-      var valorBase = pv[bestTier];
-      // Calculate proportional if qty differs from tier
-      var valorEstimado = (qty > bestTier) ? Math.round((valorBase / bestTier) * qty) : valorBase;
-      precoStr = ' | Qtd: ' + qty + ' | Estimativa: ' + fmt(valorEstimado);
-    }
-  }
-  cart.push({ name: 'Doces e Trufas', detail: v + precoStr });
-  document.querySelectorAll('#g-doc-item .selected').forEach(function(e) { e.classList.remove('selected'); });
-  qtys['doc'] = 5; document.getElementById('q-doc').innerText = '5';
-  var pp = document.getElementById('price-preview-doces'); if (pp) pp.style.display = 'none';
-  updateCart(); showToast('Adicionado ao carrinho!');
-  document.getElementById('cart-panel').scrollIntoView({ behavior:'smooth', block:'nearest' });
-}
+
 
 function addSobremesa() {
   addGenericWithPrice('Sobremesa', [['g-sob-item','Sobremesa'],['g-sob-tam','Tamanho']], function(v) {
@@ -1529,6 +1781,7 @@ function addSobremesa() {
 
 function addKit() {
   var kit = getV('g-kit-tam'), mas = getV('g-kit-mas'), recs = getMulti('g-kit-rec');
+  var doces = getMulti('g-kit-doce').map(function(n) { return n.replace(/^[^A-Za-zÀ-ÿ]+/, ''); });
   if (!kit) { showToast('Escolha o kit!'); return; }
   if (!mas) { showToast('Escolha a massa!'); return; }
   if (!recs.length) { showToast('Escolha pelo menos 1 recheio!'); return; }
@@ -1538,53 +1791,42 @@ function addKit() {
   else if (kit.indexOf('Kit G') >= 0) tamKey = 'G';
   else if (kit.indexOf('Kit M') >= 0) tamKey = 'M';
   else if (kit.indexOf('Kit P') >= 0) tamKey = 'P';
-  var precoStr = tamKey && P_KIT[tamKey] ? ' | Estimativa: ' + fmt(P_KIT[tamKey]) : '';
-  cart.push({ name: 'Kit Festa', detail: 'Kit: ' + kit + ' | Massa: ' + mas + ' | Recheio: ' + recs.join(' + ') + precoStr });
-  ['g-kit-tam','g-kit-mas','g-kit-rec'].forEach(function(g) {
+  if (tamKey && !doces.length) { showToast('Escolha o sabor dos docinhos!'); return; }
+  var val = tamKey && P_KIT[tamKey] ? P_KIT[tamKey] : null;
+  var precoStr = val ? ' | Estimativa: ' + fmt(val) : '';
+  var docStr = doces.length ? ' | Docinhos: ' + doces.join(' + ') : '';
+  cart.push({ name: 'Kit Festa', val: val, detail: 'Kit: ' + kit + ' | Massa: ' + mas + ' | Recheio: ' + recs.join(' + ') + docStr + ' | Cobertura: chantininho (padrão)' + precoStr });
+  ['g-kit-tam','g-kit-mas','g-kit-rec','g-kit-doce'].forEach(function(g) {
     document.querySelectorAll('#' + g + ' .selected').forEach(function(e) { e.classList.remove('selected'); });
   });
+  var sd = document.getElementById('step-kit-doce'); if (sd) sd.style.display = 'none';
   var pp = document.getElementById('price-preview-kit'); if (pp) pp.style.display = 'none';
   updateCart(); showToast('Kit Festa adicionado!');
   document.getElementById('cart-panel').scrollIntoView({ behavior:'smooth', block:'nearest' });
 }
 
-function addCupcakes() {
-  var v = getV('g-out-item'), qty = qtys['out'] || 1;
-  if (!v) { showToast('Escolha um item!'); return; }
-  var unitPrice = null;
-  for (var k in P_CUPCAKE) { if (v.indexOf(k) >= 0) { unitPrice = P_CUPCAKE[k]; break; } }
-  if (!unitPrice) for (var k in P_PAODEMEL) { if (v.indexOf(k) >= 0) { unitPrice = P_PAODEMEL[k]; break; } }
-  if (!unitPrice) for (var k in P_PIRULITO) { if (v.indexOf(k) >= 0) { unitPrice = P_PIRULITO[k]; break; } }
-  if (!unitPrice) for (var k in P_BROWNIE) { if (v.indexOf(k) >= 0) { unitPrice = P_BROWNIE[k]; break; } }
-  var precoStr = unitPrice ? ' | ' + fmt(unitPrice) + '/un x ' + qty + ' = ' + fmt(unitPrice * qty) : ' | Qty: ' + qty;
-  cart.push({ name: 'Cupcakes e Mais', detail: v + precoStr });
-  document.querySelectorAll('#g-out-item .selected').forEach(function(e) { e.classList.remove('selected'); });
-  qtys['out'] = 1; document.getElementById('q-out').innerText = '1';
-  var pp = document.getElementById('price-preview-outros'); if (pp) pp.style.display = 'none';
-  updateCart(); showToast('Adicionado ao carrinho!');
-  document.getElementById('cart-panel').scrollIntoView({ behavior:'smooth', block:'nearest' });
-}
 
-function addSalgado() {
-  addGenericWithPrice('Salgado', [['g-sal-item','Item']], function(v) {
-    var key = findKey(P_SALGADO, v['Item']);
-    return key ? P_SALGADO[key] : null;
-  });
-  var pp = document.getElementById('price-preview-sal'); if (pp) pp.style.display = 'none';
-}
 
-function removeItem(i) { cart.splice(i, 1); updateCart(); }
+
+
+function removeItem(i) {
+  var it = cart.splice(i, 1)[0];
+  if (!it) return;
+  updateCart();
+  showToast('Item removido', function() { cart.splice(i, 0, it); updateCart(); });
+}
 function clearCart() {
+  if (cart.length > 1 && !confirm('Limpar todo o carrinho?')) return;
   cart = [];
   document.getElementById('cart-obs').value = '';
-  var s = document.getElementById('cart-summary'); if (s) s.style.display = 'none';
+  try { localStorage.removeItem(CART_KEY); } catch(e) {}
   updateCart();
 }
 
 function buildMessage() {
   var obs = document.getElementById('cart-obs').value.trim();
   var nl = String.fromCharCode(10);
-  var msg = 'Ola, Lais! Segue meu pedido:' + nl + nl;
+  var msg = 'Olá, Lais! Segue meu pedido:' + nl + nl;
   cart.forEach(function(item, i) {
     var p = parseDetail(item.detail);
     msg += (i+1) + '. ' + item.name + nl;
@@ -1592,7 +1834,9 @@ function buildMessage() {
     if (p.price) msg += '   Estimativa: ' + p.price + nl;
     msg += nl;
   });
-  if (obs) msg += 'Observacoes: ' + obs + nl + nl;
+  var t = cartTotal();
+  if (t.total > 0) msg += 'Total estimado' + (t.approx ? ' (a partir de)' : '') + ': ' + fmt(Math.round(t.total * 100) / 100) + nl + nl;
+  if (obs) msg += 'Observações: ' + obs + nl + nl;
   msg += 'Aguardo seu retorno para confirmar!';
   return msg;
 }
@@ -1633,65 +1877,73 @@ function updateCart() {
   var badge = document.getElementById('cart-badge');
   var summary = document.getElementById('cart-summary');
   badge.innerText = cart.length + (cart.length === 1 ? ' item' : ' itens');
+  saveCart();
 
+  var bar = document.getElementById('cart-bar');
   if (!cart.length) {
-    body.innerHTML = '<div class="cart-empty"><p>Seu carrinho esta vazio. Monte seu pedido acima!</p></div>';
+    body.innerHTML = '<div class="cart-empty"><p>Seu carrinho está vazio.<br>Monte seu pedido acima!</p></div>';
     footer.style.display = 'none';
+    if (bar) bar.classList.remove('show');
+    document.body.classList.remove('has-cartbar');
     return;
   }
-
   footer.style.display = 'block';
 
-  // Cart items list (editable)
   body.innerHTML = '<div class="cart-items">' + cart.map(function(item, i) {
     var p = parseDetail(item.detail);
+    var qty = '';
+    if (item.edit) {
+      qty = '<div class="ci-qty"><button type="button" class="qty-btn" aria-label="Diminuir quantidade" onclick="changeItemQty(' + i + ',-1)">−</button>' +
+            '<span class="qty-num">' + fmtQ(item.edit.q) + ' ' + item.edit.lbl + '</span>' +
+            '<button type="button" class="qty-btn" aria-label="Aumentar quantidade" onclick="changeItemQty(' + i + ',1)">+</button></div>';
+    }
     return '<div class="cart-item">' +
       '<div class="ci-info">' +
         '<div class="ci-name">' + item.name + '</div>' +
         '<div class="ci-detail">' + p.detail + '</div>' +
-        (p.price ? '<div style="font-size:0.8rem;color:var(--rose-dark);font-weight:500;margin-top:0.2rem;">' + p.price + '</div>' : '') +
+        (p.price ? '<div class="ci-price">' + p.price + '</div>' : '<div class="ci-price ci-consulta">Valor a combinar com a Lais</div>') +
+        qty +
       '</div>' +
-      '<button class="ci-remove" onclick="removeItem(' + i + ')" title="Remover">X</button>' +
+      '<button type="button" class="ci-remove" aria-label="Remover ' + item.name + '" onclick="removeItem(' + i + ')">✕</button>' +
     '</div>';
   }).join('') + '</div>';
 
-  // Visual summary
+  var t = cartTotal();
   if (summary) {
-    var hasPrice = cart.some(function(item) { return parseDetail(item.detail).price; });
-    var summaryHTML = '<div class="cart-summary"><div class="cs-title">Resumo do pedido</div>';
-    var totalEstimado = 0;
-    var allHavePrice = true;
-    cart.forEach(function(item, i) {
-      var p = parseDetail(item.detail);
-      summaryHTML += '<div class="cs-item">';
-      summaryHTML += '<div class="cs-item-name">' + (i+1) + '. ' + item.name + '</div>';
-      summaryHTML += '<div class="cs-item-detail">' + p.detail + '</div>';
-      if (p.price) {
-        summaryHTML += '<div class="cs-item-price">' + p.price + '</div>';
-        var num = parseFloat(p.price.replace('R$','').replace(/ /g,'').replace('.','').replace(',','.').trim());
-        if (!isNaN(num)) totalEstimado += num;
-        else allHavePrice = false;
-      } else {
-        allHavePrice = false;
-      }
-      summaryHTML += '</div>';
-    });
-    if (totalEstimado > 0) {
-      summaryHTML += '<div class="cs-total"><span class="cs-total-label">Total estimado</span><span class="cs-total-value">R$ ' + totalEstimado.toFixed(0) + '</span></div>';
-      summaryHTML += '<div class="cs-note">Valor final confirmado pela Lais no WhatsApp</div>';
+    var h = '<div class="cart-summary">';
+    if (t.total > 0) {
+      h += '<div class="cs-total"><span class="cs-total-label">Total estimado' + (t.approx ? ' (a partir de)' : '') + '</span><span class="cs-total-value">' + fmt(Math.round(t.total * 100) / 100) + '</span></div>';
     }
-    summaryHTML += '</div>';
-    summary.innerHTML = summaryHTML;
+    if (t.approx) h += '<div class="cs-note">Inclui item com personalização: o valor final dela é confirmado pela Lais.</div>';
+    if (t.missing) h += '<div class="cs-note">' + t.missing + (t.missing === 1 ? ' item sem valor definido será orçado' : ' itens sem valor definido serão orçados') + ' pela Lais.</div>';
+    h += '<div class="cs-note">Valor final confirmado pela Lais no WhatsApp.</div></div>';
+    summary.innerHTML = h;
     summary.style.display = 'block';
   }
+  var cb = document.getElementById('cb-count'); if (cb) cb.textContent = cart.length + (cart.length === 1 ? ' item' : ' itens');
+  var ct = document.getElementById('cb-total'); if (ct) ct.textContent = t.total > 0 ? (t.approx ? 'a partir de ' : '') + fmt(Math.round(t.total * 100) / 100) : '';
+  updateCartBarVisibility();
 }
 
-function showToast(msg) {
-  var t = document.getElementById('toast'); t.innerText = msg; t.classList.add('show');
-  setTimeout(function() { t.classList.remove('show'); }, 2800);
+function showToast(msg, undo) {
+  var t = document.getElementById('toast');
+  t.innerHTML = '';
+  var s = document.createElement('span'); s.textContent = msg; t.appendChild(s);
+  t.classList.toggle('has-action', !!undo);
+  if (undo) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'toast-undo'; b.textContent = 'Desfazer';
+    b.onclick = function() { undo(); t.classList.remove('show'); };
+    t.appendChild(b);
+  }
+  t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(function() { t.classList.remove('show'); }, undo ? 6000 : 2800);
 }
 
+loadCart();
 updateCart();
+initCartBar();
+updateRecheioExtras();
 
 function getMaxDoceForKit(name) {
   if (name === 'Kit P') return 1;
@@ -1702,11 +1954,11 @@ function getMaxDoceForKit(name) {
 
 function kitDoceSelect(el) {
   var tam = document.querySelector('#g-kit-tam .selected');
-  if (!tam) return;
+  if (!tam) { showToast('Escolha primeiro o kit!'); return; }
   var tamName = tam.querySelector('.si-name').textContent.trim();
   var maxDoc = getMaxDoceForKit(tamName);
   var cards = Array.from(document.querySelectorAll('#g-kit-doce .opt-card'));
-  var selected = cards.filter(c => c.classList.contains('selected'));
+  var selected = cards.filter(function(c) { return c.classList.contains('selected'); });
   if (el.classList.contains('selected')) {
     el.classList.remove('selected');
   } else {
@@ -1726,8 +1978,8 @@ function onKitTamSelect(el) {
   if (stepDoce) stepDoce.style.display = 'block';
   var maxDoc = getMaxDoceForKit(el.querySelector('.si-name').textContent.trim());
   var hint = document.getElementById('kit-doce-hint');
-  if (hint) hint.textContent = 'escolha ' + maxDoc + ' sabor' + (maxDoc > 1 ? 'es' : '');
-  document.querySelectorAll('#g-kit-doce .opt-card').forEach(c => c.classList.remove('selected'));
+  if (hint) hint.textContent = 'escolha até ' + maxDoc + ' sabor' + (maxDoc > 1 ? 'es' : '');
+  document.querySelectorAll('#g-kit-doce .opt-card').forEach(function(c) { c.classList.remove('selected'); });
   updatePreview();
 }
 
