@@ -337,7 +337,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <div class="sub">Painel de Gestão</div>
       <div id="versao-badge" style="margin-top:.5rem;display:inline-flex;align-items:center;gap:.35rem;background:rgba(93,191,122,.1);border:1px solid rgba(93,191,122,.2);border-radius:20px;padding:.15rem .6rem">
         <span style="width:6px;height:6px;border-radius:50%;background:var(--verde);display:inline-block"></span>
-        <span style="font-size:.65rem;color:var(--verde);letter-spacing:.04em">v9.5 · dez/26</span>
+        <span style="font-size:.65rem;color:var(--verde);letter-spacing:.04em">v9.5.1 · dez/26</span>
       </div>
     </div>
     <nav>
@@ -1837,6 +1837,7 @@ function deleteProduto(id){
   renderProdutos();
 }
 function renderProdutos(){
+  if(!document.getElementById('lista-produtos')) return;
   const prods=getData('produtos');
   const cats={bolos:'Bolos',brigadeiros:'Brigadeiros',tortas:'Tortas',cupcakes:'Cupcakes',pascoa:'Páscoa',festas:'Festas',outros:'Outros'};
   if(!prods.length){document.getElementById('lista-produtos').innerHTML='<div class="empty">Nenhum produto cadastrado ainda</div>';return}
@@ -3058,7 +3059,7 @@ function gerarOrcamentoWhatsApp(){
     : '';
 
   // Busca numero do orcamento em edição ou recém salvo
-  const orcAtual = getData('orcamentos').find(o=>o.cliente===cliente&&o.data===data)||null;
+  const orcAtual = getData('orcamentos').find(o=>o.cliente===cliente&&o.data===dataEvento)||null;
   const orcNumStr = orcAtual&&orcAtual.numero ? '\n📋 '+fmtNumOrc(orcAtual.numero) : '';
 
   const metade=Math.round(total*0.5*100)/100;
